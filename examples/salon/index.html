@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Willow &amp; Wren Hair – example site by Foothills Digital</title>
+<meta name="description" content="Example website with online booking for a hair salon, built by Foothills Digital. Not a real business." />
+<meta name="theme-color" content="#2a1c2e" />
+<style>
+@font-face{font-family:"Italiana";font-weight:400;font-display:swap;src:url(fonts/italiana-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
+:root{
+  --plum:#2a1c2e;     /* deep aubergine */
+  --plum-2:#45304a;
+  --rose:#e7a9b9;     /* dusky rose */
+  --rose-lo:#c7798e;
+  --sage:#a9b8a3;
+  --page:#f7f6f8;
+  --white:#fff;
+  --ink:#221a24;
+  --dim:#6b5f6d;
+  --line:#e3dde4;
+  --display:"Italiana",Georgia,serif;
+  --body:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--plum-2)}
+:focus-visible{outline:3px solid var(--rose-lo);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{margin:0;line-height:1.05}
+h1,h2{font-family:var(--display);font-weight:400}
+h2{font-size:clamp(2.4rem,5vw,3.4rem);margin-bottom:.4em}
+h3{font-weight:700;font-size:1.1rem}
+p{margin:0 0 1em;max-width:60ch}
+
+.demo{background:#111;color:#f5f5f5;font-size:.9rem;text-align:center;padding:.55rem 1rem}
+.demo a{color:var(--rose)}
+
+header{background:var(--plum);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
+.mark{font:400 1.8rem/1 var(--display);color:#fff;text-decoration:none;letter-spacing:.02em}
+nav.top{display:none;gap:1.6rem}
+nav.top a{color:#e7dce9;text-decoration:none;font-weight:600;font-size:.95rem}
+@media (min-width:880px){nav.top{display:flex}}
+.book-top{background:var(--rose);color:var(--plum);text-decoration:none;font-weight:700;padding:.6rem 1.1rem;border-radius:999px;white-space:nowrap}
+
+/* Hero with the live booking panel as the signature element */
+.hero{background:var(--plum);color:#fff;padding:2.5rem 0 4rem}
+.hero-grid{display:grid;gap:2.5rem;align-items:start}
+@media (min-width:940px){.hero-grid{grid-template-columns:1fr 440px}}
+.hero h1{font-size:clamp(3.2rem,8vw,6rem);margin-top:.5rem}
+.hero p{color:#d8cbda;font-size:1.15rem;margin:1.2rem 0 1.4rem}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;color:#efe6f0}
+.ticks li::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--rose);margin-right:.6rem;vertical-align:.1em}
+
+.booker{background:var(--white);color:var(--ink);border-radius:20px;padding:1.4rem;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.bk-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.bk-head h2{font-size:1.9rem;margin:0;color:var(--plum)}
+.dots{display:flex;gap:.35rem}
+.dots i{width:.55rem;height:.55rem;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--rose-lo)}
+.step{display:none}
+.step.on{display:block}
+.step h3{margin-bottom:.7rem}
+.opts{display:grid;gap:.5rem}
+.opt{display:flex;justify-content:space-between;gap:1rem;align-items:center;width:100%;text-align:left;font:inherit;background:var(--page);border:2px solid transparent;border-radius:12px;padding:.75rem .9rem;cursor:pointer;color:inherit}
+.opt:hover{border-color:var(--rose)}
+.opt[aria-pressed="true"]{border-color:var(--rose-lo);background:#fbeff3}
+.opt small{display:block;color:var(--dim);font-size:.85rem}
+.opt b{white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin-bottom:.9rem}
+.day{font:inherit;background:var(--page);border:2px solid transparent;border-radius:10px;padding:.5rem 0;cursor:pointer;text-align:center;color:inherit}
+.day span{display:block;font-size:.78rem;color:var(--dim)}
+.day b{font-size:1.15rem}
+.day[aria-pressed="true"]{border-color:var(--rose-lo);background:#fbeff3}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.time{font:600 .95rem/1 var(--body);background:var(--page);border:2px solid transparent;border-radius:10px;padding:.65rem 0;cursor:pointer;color:inherit}
+.time[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.time[aria-pressed="true"]{border-color:var(--rose-lo);background:#fbeff3}
+.bk-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.1rem}
+.back{font:inherit;background:none;border:0;color:var(--dim);cursor:pointer;padding:.4rem 0;text-decoration:underline}
+.next{font:700 1rem/1 var(--body);background:var(--plum);color:#fff;border:0;border-radius:999px;padding:.85rem 1.3rem;cursor:pointer}
+.next[disabled]{opacity:.4;cursor:not-allowed}
+.summary{background:var(--page);border-radius:12px;padding:1rem;margin-bottom:.9rem}
+.summary div{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0}
+.summary span{color:var(--dim)}
+.bk-note{font-size:.82rem;color:var(--dim);margin:.9rem 0 0}
+.done{text-align:center;padding:1rem 0}
+.done svg{margin-bottom:.6rem}
+
+.section{padding:4.5rem 0}
+.white{background:var(--white)}
+.svc-grid{display:grid;gap:2.5rem}
+@media (min-width:820px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+.svc-grid h3{font:400 1.7rem/1 var(--display);color:var(--plum);border-bottom:1px solid var(--rose);padding-bottom:.4rem;margin-bottom:.4rem}
+.line{display:grid;grid-template-columns:1fr auto;gap:0 1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.line small{color:var(--dim);font-size:.88rem}
+.line b{grid-column:2;grid-row:1/3;align-self:center;font-weight:700}
+.small{color:var(--dim);font-size:.92rem;margin-top:1.2rem}
+
+.team{display:grid;gap:1.4rem}
+@media (min-width:760px){.team{grid-template-columns:repeat(3,1fr)}}
+.person{background:var(--page);border-radius:18px;padding:1.4rem}
+.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:400 2.2rem/1 var(--display);color:var(--plum);margin-bottom:.8rem}
+.person p{margin:.3rem 0 0;color:var(--dim);font-size:.96rem}
+.flag{display:block;font-size:.85rem;color:var(--dim);margin-top:1rem}
+
+.two{display:grid;gap:2.5rem}
+@media (min-width:820px){.two{grid-template-columns:1fr 1fr}}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.6rem 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;width:45%}
+.quote{font:400 clamp(1.6rem,3vw,2.1rem)/1.25 var(--display);color:var(--plum);margin:0 0 .4rem}
+.quote+small{color:var(--dim)}
+
+.cta{background:var(--plum);color:#fff;text-align:center;padding:4rem 0}
+.cta h2{color:#fff}
+.cta p{color:#d8cbda;margin-inline:auto}
+.cta a{display:inline-block;background:var(--rose);color:var(--plum);font-weight:700;text-decoration:none;padding:.95rem 1.5rem;border-radius:999px}
+footer.site{background:#1c121f;color:#b7a8ba;font-size:.9rem;padding:1.5rem 0}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+footer.site a{color:var(--rose)}
+</style>
+</head>
+<body>
+<div class="demo">Example site by <a href="/">Foothills Digital</a>. Willow &amp; Wren is not a real business, and the details and reviews are made up. The booking below is a demo: nothing is booked.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top">Willow &amp; Wren</a>
+    <nav class="top" aria-label="Sections"><a href="#services">Services</a><a href="#team">Team</a><a href="#visit">Visit</a></nav>
+    <a class="book-top" href="#book">Book online</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="book">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Hair that fits your life.</h1>
+      <p>A calm, friendly salon on Millbrook high street. Cuts, colour and treatments for all hair types, with a free consultation before any colour.</p>
+      <ul class="ticks">
+        <li>Book online any time, day or night</li>
+        <li>Reminder text the day before</li>
+        <li>Change or cancel up to 24 hours ahead</li>
+      </ul>
+    </div>
+
+    <div class="booker" aria-live="polite">
+      <div class="bk-head"><h2>Book a visit</h2><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
+
+      <div class="step on" data-s="1">
+        <h3>1. Choose a service</h3>
+        <div class="opts" id="svc">
+          <button class="opt" data-v="Cut and finish" data-p="£42" data-m="45 min" aria-pressed="false"><span>Cut and finish<small>45 min</small></span><b>£42</b></button>
+          <button class="opt" data-v="Root colour" data-p="£58" data-m="1 hr 30" aria-pressed="false"><span>Root colour<small>1 hr 30</small></span><b>£58</b></button>
+          <button class="opt" data-v="Half-head highlights" data-p="£85" data-m="2 hr" aria-pressed="false"><span>Half-head highlights<small>2 hr</small></span><b>£85</b></button>
+          <button class="opt" data-v="Men's cut" data-p="£22" data-m="30 min" aria-pressed="false"><span>Men's cut<small>30 min</small></span><b>£22</b></button>
+        </div>
+      </div>
+
+      <div class="step" data-s="2">
+        <h3>2. Choose a stylist</h3>
+        <div class="opts" id="who">
+          <button class="opt" data-v="Anyone available" aria-pressed="false"><span>Anyone available<small>Most choice of times</small></span></button>
+          <button class="opt" data-v="Hannah" aria-pressed="false"><span>Hannah<small>Owner, colour specialist</small></span></button>
+          <button class="opt" data-v="Priya" aria-pressed="false"><span>Priya<small>Cuts and curly hair</small></span></button>
+          <button class="opt" data-v="Tom" aria-pressed="false"><span>Tom<small>Men's cuts and fades</small></span></button>
+        </div>
+      </div>
+
+      <div class="step" data-s="3">
+        <h3>3. Choose a day and time</h3>
+        <div class="days" id="days"></div>
+        <div class="times" id="times"></div>
+      </div>
+
+      <div class="step" data-s="4">
+        <h3>4. Check and confirm</h3>
+        <div class="summary" id="sum"></div>
+        <button class="next" id="confirm" style="width:100%">Confirm booking</button>
+        <p class="bk-note">Demo only. On a real site, this step takes the customer's name and number and books them into the salon's own system.</p>
+      </div>
+
+      <div class="step" data-s="5">
+        <div class="done">
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#fbeff3"/><path d="M17 29l7 7 15-16" fill="none" stroke="#c7798e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>You're booked in (demo)</h3>
+          <p style="margin:0 auto .8rem;color:var(--dim)">A real customer would now get a confirmation email and a reminder text.</p>
+          <button class="back" id="again">Try another booking</button>
+        </div>
+      </div>
+
+      <div class="bk-foot" id="foot"><button class="back" id="back" hidden>Back</button><span></span><button class="next" id="next" disabled>Next</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section white" id="services">
+  <div class="wrap">
+    <h2>Services and prices</h2>
+    <div class="svc-grid">
+      <div>
+        <h3>Cuts</h3>
+        <div class="line"><span>Cut and finish</span><small>Wash, cut and blow-dry</small><b>£42</b></div>
+        <div class="line"><span>Restyle</span><small>Big change, with consultation</small><b>£52</b></div>
+        <div class="line"><span>Men's cut</span><small>Scissor or clipper</small><b>£22</b></div>
+        <div class="line"><span>Children's cut</span><small>Under 12</small><b>£16</b></div>
+      </div>
+      <div>
+        <h3>Colour</h3>
+        <div class="line"><span>Root colour</span><small>Up to 2cm regrowth</small><b>£58</b></div>
+        <div class="line"><span>Half-head highlights</span><small>Includes toner</small><b>£85</b></div>
+        <div class="line"><span>Full-head highlights</span><small>Includes toner</small><b>£110</b></div>
+        <div class="line"><span>Balayage</span><small>Hand-painted, from</small><b>£125</b></div>
+      </div>
+      <div>
+        <h3>Treatments</h3>
+        <div class="line"><span>Blow-dry</span><small>Wash and style</small><b>£28</b></div>
+        <div class="line"><span>Bond repair treatment</span><small>Added to any service</small><b>£18</b></div>
+        <div class="line"><span>Occasion hair</span><small>Up-dos and styling</small><b>£45</b></div>
+        <div class="line"><span>Colour consultation</span><small>With a patch test</small><b>Free</b></div>
+      </div>
+    </div>
+    <p class="small">A patch test is needed 48 hours before any colour if you're new to us.</p>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <h2>Meet the team</h2>
+    <div class="team">
+      <div class="person"><div class="avatar" style="background:var(--rose)">H</div><h3>Hannah</h3><p>Owner and colour specialist. Twelve years in the trade, and the one to see for balayage.</p></div>
+      <div class="person"><div class="avatar" style="background:var(--sage)">P</div><h3>Priya</h3><p>Precision cuts and curly hair. Knows how to work with your natural texture.</p></div>
+      <div class="person"><div class="avatar" style="background:#d8c3a5">T</div><h3>Tom</h3><p>Men's cuts, fades and beard trims. Quick, tidy and good chat.</p></div>
+    </div>
+    <span class="flag">On a real site, these are photos of the team and their work.</span>
+  </div>
+</section>
+
+<section class="section white" id="visit">
+  <div class="wrap two">
+    <div>
+      <h2>Visit us</h2>
+      <p><b>Willow &amp; Wren Hair</b><br />14 High Street, Millbrook</p>
+      <table>
+        <tr><th>Monday</th><td>Closed</td></tr>
+        <tr><th>Tuesday and Wednesday</th><td>9am to 5:30pm</td></tr>
+        <tr><th>Thursday</th><td>9am to 8pm</td></tr>
+        <tr><th>Friday</th><td>9am to 5:30pm</td></tr>
+        <tr><th>Saturday</th><td>8:30am to 4pm</td></tr>
+        <tr><th>Sunday</th><td>Closed</td></tr>
+      </table>
+      <p style="margin-top:1rem"><a href="tel:+447700900321">07700 900321</a> · <a href="mailto:example@example.com">example@example.com</a></p>
+    </div>
+    <div>
+      <h2>What clients say</h2>
+      <p class="quote">“Hannah finally got my colour right. Booking online at midnight is a lifesaver.”</p>
+      <small>Example review</small>
+      <p class="quote" style="margin-top:1.6rem">“Priya is the first person who's known what to do with my curls.”</p>
+      <small>Example review</small>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready for a change?</h2>
+    <p>Book online in under a minute, or call us and we'll find a time.</p>
+    <a href="#book">Book online</a>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap"><span>Willow &amp; Wren Hair is a made-up business for this example.</span><span>Website by <a href="/">Foothills Digital</a></span></div></footer>
+
+<script>
+(function(){
+  var st={s:1,svc:null,who:null,day:null,time:null},
+      steps=[].slice.call(document.querySelectorAll('.step')),
+      dots=[].slice.call(document.querySelectorAll('.dots i')),
+      next=document.getElementById('next'),back=document.getElementById('back'),foot=document.getElementById('foot');
+  function pick(group,btn){[].forEach.call(group.querySelectorAll('[aria-pressed]'),function(b){b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');}
+  function ok(){return (st.s===1&&st.svc)||(st.s===2&&st.who)||(st.s===3&&st.day&&st.time);}
+  function show(){
+    steps.forEach(function(el){el.classList.toggle('on',+el.dataset.s===st.s)});
+    dots.forEach(function(d,i){d.classList.toggle('on',i<Math.min(st.s,4))});
+    back.hidden=st.s===1||st.s===5; foot.style.display=(st.s>=4)?(st.s===4?'flex':'none'):'flex';
+    next.style.display=st.s===4?'none':''; next.disabled=!ok();
+    if(st.s===4){document.getElementById('sum').innerHTML=
+      '<div><span>Service</span><b>'+st.svc.v+'</b></div><div><span>Stylist</span><b>'+st.who+'</b></div>'+
+      '<div><span>When</span><b>'+st.day+', '+st.time+'</b></div><div><span>Price</span><b>'+st.svc.p+'</b></div>';}
+  }
+  document.getElementById('svc').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;pick(this,b);st.svc={v:b.dataset.v,p:b.dataset.p};show();});
+  document.getElementById('who').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;pick(this,b);st.who=b.dataset.v;show();});
+  // Next five open days (salon closed Sun and Mon)
+  var days=document.getElementById('days'),times=document.getElementById('times'),d=new Date(),n=0,
+      names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  while(n<5){d.setDate(d.getDate()+1);var w=d.getDay();if(w===0||w===1)continue;
+    var b=document.createElement('button');b.className='day';b.setAttribute('aria-pressed','false');
+    b.dataset.v=names[w]+' '+d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});b.dataset.seed=d.getDate();
+    b.innerHTML='<span>'+names[w]+'</span><b>'+d.getDate()+'</b>';days.appendChild(b);n++;}
+  var slots=['9:00','9:45','10:30','11:15','12:00','13:30','14:15','15:00','15:45','16:30','17:00','17:30'];
+  function fill(seed){times.innerHTML='';st.time=null;slots.forEach(function(t,i){var b=document.createElement('button');
+    b.className='time';b.textContent=t;b.setAttribute('aria-pressed','false');if((i*7+ +seed)%4===0)b.disabled=true;times.appendChild(b);});}
+  days.addEventListener('click',function(e){var b=e.target.closest('.day');if(!b)return;pick(days,b);st.day=b.dataset.v;fill(b.dataset.seed);show();});
+  times.addEventListener('click',function(e){var b=e.target.closest('.time');if(!b||b.disabled)return;pick(times,b);st.time=b.textContent;show();});
+  next.addEventListener('click',function(){if(ok()){st.s++;show();}});
+  back.addEventListener('click',function(){st.s--;show();});
+  document.getElementById('confirm').addEventListener('click',function(){st.s=5;show();});
+  document.getElementById('again').addEventListener('click',function(){st={s:1,svc:null,who:null,day:null,time:null};
+    [].forEach.call(document.querySelectorAll('.booker [aria-pressed]'),function(b){b.setAttribute('aria-pressed','false')});times.innerHTML='';show();});
+  show();
+})();
+</script>
+</body>
+</html>

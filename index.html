@@ -166,7 +166,7 @@
     .work .url { color: var(--sea-2); font-size: .9rem; margin: .2rem 0 .7rem; }
     .work p { color: var(--dim); font-size: .98rem; margin: 0; }
     @media (max-width: 720px) { .work { grid-template-columns: 1fr; } }
-    .examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-bottom: 3rem; }
+    .examples { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; margin-bottom: 3rem; }
     .examples a { display: flex; flex-direction: column; gap: .5rem; text-decoration: none; color: inherit; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; padding: 0 1.5rem 1.5rem; }
     .examples a:hover { border-color: var(--sea); }
     .examples a:hover h3 { text-decoration: underline; }
@@ -174,7 +174,8 @@
     .examples .pkg { font-size: .85rem; font-weight: 700; color: var(--sea-2); }
     .examples p { color: var(--dim); font-size: .98rem; margin: 0; }
     .work-sub { margin: 0 0 1rem; font-size: 1.3rem; }
-    @media (max-width: 860px) { .examples { grid-template-columns: 1fr; } }
+    @media (min-width: 1000px) { .examples { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 640px) { .examples { grid-template-columns: 1fr; } }
 
     /* Areas */
     .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
@@ -374,7 +375,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="work-title">Example sites to try on your phone.</h2>
-          <p class="lede">Made-up local businesses, one for each kind of site I build most. Tap through them the way your customers would.</p>
+          <p class="lede">Made-up local businesses, one for each package. Tap through them the way your customers would.</p>
         </div>
         <div class="examples">
           <a href="examples/plumber/" style="--a:#0e3b47;--b:#c46f2c">
@@ -394,6 +395,12 @@
             <span class="pkg">Standard · £695</span>
             <h3>Platform Two Café</h3>
             <p>Full menu with prices, opening times that show if you're open now, and how to find you.</p>
+          </a>
+          <a href="examples/salon/" style="--a:#2a1c2e;--b:#e7a9b9">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="pkg">Plus · from £995</span>
+            <h3>Willow &amp; Wren Hair</h3>
+            <p>Everything in Standard, plus online booking: customers choose a service, stylist and time.</p>
           </a>
         </div>
         <h3 class="work-sub">Sites I run myself</h3>
