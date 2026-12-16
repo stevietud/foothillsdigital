@@ -33,7 +33,7 @@ jobs:
         if: env.CF_TOKEN != ''
         env:
           CLOUDFLARE_API_TOKEN: ${{ env.CFT }}
-        run: npx --yes wrangler@3 pages project create brightpathdigital --production-branch=main || echo "Project already exists - carrying on."
+        run: npx --yes wrangler@3 pages project create foothillsdigital --production-branch=main || echo "Project already exists - carrying on."
       - name: Stage site files
         if: env.CF_TOKEN != ''
         run: mkdir dist && cp *.html *.css *.webp *.png dist/ && cp -r fonts dist/
@@ -43,4 +43,4 @@ jobs:
         with:
           apiToken: ${{ env.CFT }}
           accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=brightpathdigital --branch=${{ github.ref_name }} --commit-dirty=true
+          command: pages deploy dist --project-name=foothillsdigital --branch=${{ github.ref_name }} --commit-dirty=true
