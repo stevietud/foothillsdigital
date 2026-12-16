@@ -8,21 +8,25 @@
   <meta property="og:title" content="Bright Path Digital" />
   <meta property="og:description" content="Fixed-price websites for small local businesses around Congleton and Grimsby. One page from £395." />
   <meta property="og:url" content="https://brightpathdigital.me.uk/" />
-  <meta name="theme-color" content="#0f3b3c" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3b3c'/%3E%3Cpath d='M14 50 C 26 44, 30 30, 50 14' stroke='%23f4c430' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0c1033" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:image" content="https://brightpathdigital.me.uk/logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --sea: #0f3b3c;        /* deep Humber teal: brand, header, footer */
-      --sea-2: #175556;
-      --path: #f4c430;       /* road-marking yellow: the bright path */
-      --paper: #f3f6f5;      /* cool off-white page */
+      --sea: #0c1033;        /* midnight navy from the logo */
+      --sea-2: #1c2260;
+      --path: #f2c46b;       /* sunrise gold from the logo */
+      --gold-hi: #fbe2a4;
+      --gold-lo: #c9953a;
+      --paper: #f4f5f9;      /* cool off-white page */
       --white: #ffffff;
-      --ink: #172526;        /* body text */
-      --dim: #526365;
-      --line: #cfdbd9;
+      --ink: #151933;        /* body text */
+      --dim: #545a78;
+      --line: #d7d9e6;
       --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
       --body: "Atkinson Hyperlegible", system-ui, sans-serif;
       --measure: 62ch;
@@ -51,8 +55,8 @@
       font: 700 1.05rem/1 var(--body); text-decoration: none;
       padding: .95em 1.35em; border-radius: 999px; border: 2px solid transparent;
     }
-    .btn-path { background: var(--path); color: var(--sea); }
-    .btn-path:hover { background: #ffd447; color: var(--sea); }
+    .btn-path { background: linear-gradient(180deg, var(--gold-hi), var(--path) 45%, var(--gold-lo)); color: var(--sea); box-shadow: 0 0 24px rgba(242,196,107,.25); }
+    .btn-path:hover { background: linear-gradient(180deg, #fff0c6, var(--gold-hi) 45%, var(--path)); color: var(--sea); }
     .btn-ghost { border-color: currentColor; color: inherit; }
 
     /* Header */
@@ -61,49 +65,49 @@
     }
     .bar { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 0; gap: 1rem; }
     .brand { display: flex; align-items: center; gap: .6rem; color: var(--white); text-decoration: none; font: 800 1.25rem/1 var(--display); }
-    .brand svg { flex: none; }
+    .brand img { flex: none; width: 54px; height: 54px; border-radius: 50%; }
     nav.top { display: flex; gap: 1.4rem; font-size: .98rem; }
-    nav.top a { color: #d9e7e6; text-decoration: none; }
+    nav.top a { color: #dfe2f3; text-decoration: none; }
     nav.top a:hover { color: var(--white); text-decoration: underline; }
     @media (max-width: 720px) { nav.top { display: none; } }
 
     /* Hero */
-    .hero { background: var(--sea); color: var(--white); position: relative; overflow: hidden; padding: 2.5rem 0 0; }
+    .hero { background: radial-gradient(ellipse 42% 48% at 76% 38%, rgba(242,196,107,.20), transparent 72%), var(--sea); color: var(--white); position: relative; overflow: hidden; padding: 2.5rem 0 0; }
     .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: end; }
     .hero h1 {
       font-size: clamp(2.6rem, 6.4vw, 4.9rem); font-weight: 800; max-width: 13ch;
       margin-bottom: 1.2rem;
     }
-    .hero .lede { color: #cfe0de; max-width: 46ch; }
+    .hero .lede { color: #d4d7ee; max-width: 46ch; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.8rem 0 1.2rem; }
-    .hero-note { color: #a9c3c1; font-size: .95rem; margin: 0 0 3rem; }
+    .hero-note { color: #a7acd2; font-size: .95rem; margin: 0 0 3rem; }
     .hero-copy { padding-bottom: 2rem; position: relative; z-index: 2; }
 
     /* The bright path: one road-marking line running through the hero */
     .path-line { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-    .path-line path { stroke: var(--path); stroke-width: 10; fill: none; stroke-linecap: round; stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: draw 2.2s .3s cubic-bezier(.6,0,.2,1) forwards; }
+    .path-line path { stroke: url(#gold); stroke-width: 12; filter: url(#glow); fill: none; stroke-linecap: round; stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: draw 2.2s .3s cubic-bezier(.6,0,.2,1) forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { .path-line path { animation: none; stroke-dashoffset: 0; } }
 
     /* Phone preview */
     .phone-col { position: relative; z-index: 2; display: flex; justify-content: center; }
     .phone {
-      width: 300px; background: #0a2627; border-radius: 40px 40px 0 0; padding: 14px 14px 0;
-      box-shadow: 0 -2px 0 2px #25605f inset;
+      width: 300px; background: #070a24; border-radius: 40px 40px 0 0; padding: 14px 14px 0;
+      box-shadow: 0 -2px 0 2px rgba(242,196,107,.55) inset, 0 0 60px rgba(242,196,107,.15);
     }
     .screen { background: var(--white); color: var(--ink); border-radius: 28px 28px 0 0; overflow: hidden; height: 470px; position: relative; }
-    .notch { width: 90px; height: 22px; background: #0a2627; border-radius: 0 0 14px 14px; margin: 0 auto; }
+    .notch { width: 90px; height: 22px; background: #070a24; border-radius: 0 0 14px 14px; margin: 0 auto; }
     .demo { position: absolute; inset: 22px 0 0; padding: 18px 18px 0; opacity: 0; transition: opacity .5s ease; }
     .demo.on { opacity: 1; }
     @media (prefers-reduced-motion: reduce) { .demo { transition: none; } }
-    .demo .tag { display: inline-block; font-size: .72rem; font-weight: 700; background: #e7efee; color: var(--sea-2); border-radius: 6px; padding: .2em .55em; margin-bottom: .7rem; }
+    .demo .tag { display: inline-block; font-size: .72rem; font-weight: 700; background: #ecedf7; color: var(--sea-2); border-radius: 6px; padding: .2em .55em; margin-bottom: .7rem; }
     .demo .pic { height: 78px; border-radius: 14px; margin-bottom: .9rem; display: grid; place-items: center; font-size: 2.6rem; }
     .demo h4 { font: 800 1.35rem/1.1 var(--display); margin: 0 0 .25rem; }
     .demo .sub { font-size: .9rem; color: var(--dim); margin: 0 0 .8rem; }
     .demo .stars { color: #c48a00; font-size: .9rem; margin-bottom: .8rem; }
     .demo .row { display: flex; justify-content: space-between; font-size: .88rem; border-top: 1px solid #e6ecea; padding: .45rem 0; }
     .demo .call { display: block; text-align: center; background: var(--sea); color: var(--white); border-radius: 12px; padding: .75rem; font-weight: 700; margin-top: .8rem; font-size: .95rem; }
-    .demo-caption { text-align: center; color: #a9c3c1; font-size: .85rem; margin: .6rem 0 0; }
+    .demo-caption { text-align: center; color: #a7acd2; font-size: .85rem; margin: .6rem 0 0; }
     @media (max-width: 860px) {
       .hero-grid { grid-template-columns: 1fr; gap: 0; }
       .phone { width: 280px; }
@@ -119,7 +123,7 @@
     .prices { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--sea); border-radius: 18px; overflow: hidden; background: var(--white); }
     .plan { padding: 1.8rem 1.6rem 2rem; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
     .plan:last-child { border-right: 0; }
-    .plan.pick { background: #fff9e3; }
+    .plan.pick { background: #fbf6e8; }
     .plan .for { color: var(--dim); font-size: .98rem; margin: .4rem 0 1.2rem; }
     .plan .price { font: 800 2.6rem/1 var(--display); color: var(--sea); margin-bottom: 1.2rem; }
     .plan .price small { font: 400 1rem var(--body); color: var(--dim); }
@@ -181,25 +185,25 @@
     /* Contact */
     .contact { background: var(--sea); color: var(--white); }
     .contact h2 { max-width: 16ch; margin-bottom: 1rem; }
-    .contact p { color: #cfe0de; }
+    .contact p { color: #d4d7ee; }
     .contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: center; }
     .contact-card { background: var(--sea-2); border-radius: 18px; padding: 1.8rem; }
-    .contact-card a { color: var(--white); font-weight: 700; word-break: break-word; }
+    .contact-card a { color: var(--gold-hi); font-weight: 700; word-break: break-word; }
     .contact-card dl { margin: 0; }
-    .contact-card dt { color: #a9c3c1; font-size: .9rem; }
+    .contact-card dt { color: #a7acd2; font-size: .9rem; }
     .contact-card dd { margin: 0 0 1rem; font-size: 1.15rem; }
     @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
 
-    footer { background: #0a2a2b; color: #a9c3c1; font-size: .92rem; padding: 1.6rem 0; }
+    footer { background: #080b26; color: #a7acd2; font-size: .92rem; padding: 1.6rem 0; }
     footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
-    footer a { color: #d9e7e6; }
+    footer a { color: #dfe2f3; }
   </style>
 </head>
 <body>
   <header class="site">
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="Bright Path Digital, home">
-        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#175556"/><path d="M14 50 C 26 44, 30 30, 50 14" stroke="#f4c430" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+        <img src="logo.webp" alt="" width="54" height="54" />
         Bright Path Digital
       </a>
       <nav class="top" aria-label="Main">
@@ -215,7 +219,11 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <svg class="path-line" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M560 660 C 660 560, 740 470, 820 400 S 1040 160, 1260 -40" />
+        <defs>
+          <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c9953a"/><stop offset=".55" stop-color="#f2c46b"/><stop offset="1" stop-color="#fbe2a4"/></linearGradient>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path d="M560 660 C 700 610, 820 560, 760 480 S 700 360, 860 300 S 1080 140, 1260 -40" />
       </svg>
       <div class="wrap hero-grid">
         <div class="hero-copy">
