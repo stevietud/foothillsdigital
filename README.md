@@ -1,8 +1,8 @@
-# Bright Path Digital
+# Foothills Digital
 
-Business website for Bright Path Digital — fixed-price websites for small businesses.
+Business website for Foothills Digital — fixed-price websites for small businesses.
 
-- Live domain: https://brightpathdigital.me.uk
-- Single static page: `index.html`
-- Deploys to Cloudflare Pages (project `brightpathdigital`) via GitHub Actions on every push to `main`.
-  Needs the repo secret `CLOUDFLARE_API_TOKEN` (same kind of token as the other stevecunningham.org sites).
+- Live domain: https://foothillsdigital.uk (foothillsdigital.co.uk redirects here)
+- `main` = live site (currently a holding page); `dev` = full site at https://dev.foothillsdigital.pages.dev
+- Deploys to Cloudflare Pages (project `foothillsdigital`) via GitHub Actions on every push to `main` or `dev`.
+  Needs the repo secret `CLOUDFLARE_API_TOKEN`.
