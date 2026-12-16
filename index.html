@@ -170,7 +170,9 @@
     .examples a { display: flex; flex-direction: column; gap: .5rem; text-decoration: none; color: inherit; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; padding: 0 1.5rem 1.5rem; }
     .examples a:hover { border-color: var(--sea); }
     .examples a:hover h3 { text-decoration: underline; }
-    .examples .swatch { display: block; height: 72px; margin: 0 -1.5rem .6rem; background: linear-gradient(135deg, var(--a) 62%, var(--b) 62%); }
+    .examples .swatch { display: flex; align-items: center; gap: .8rem; height: 88px; margin: 0 -1.5rem .6rem; padding: 0 1.2rem; background: var(--a); border-bottom: 5px solid var(--b); }
+    .examples .swatch img { flex: none; border-radius: 12px; }
+    .examples .swatch em { font-style: normal; font-weight: 700; color: var(--b); font-size: .98rem; line-height: 1.2; }
     .examples .pkg { font-size: .85rem; font-weight: 700; color: var(--sea-2); }
     .examples p { color: var(--dim); font-size: .98rem; margin: 0; }
     .work-sub { margin: 0 0 1rem; font-size: 1.3rem; }
@@ -379,25 +381,25 @@
         </div>
         <div class="examples">
           <a href="examples/plumber/" style="--a:#0e3b47;--b:#c46f2c">
-            <span class="swatch" aria-hidden="true"></span>
+            <span class="swatch" aria-hidden="true"><img src="examples/plumber/mark.svg" width="52" height="52" alt="" /><em>Sorted, same day.</em></span>
             <span class="pkg">Starter · £395</span>
             <h3>Hartwell Plumbing</h3>
             <p>One page for a tradesperson: services with prices, area covered and a call button that stays on screen.</p>
           </a>
           <a href="examples/dog-walker/" style="--a:#2c5e3a;--b:#d9ec3f">
-            <span class="swatch" aria-hidden="true"></span>
+            <span class="swatch" aria-hidden="true"><img src="examples/dog-walker/mark.svg" width="52" height="52" alt="" /><em>Out in all weathers.</em></span>
             <span class="pkg">Standard · £695</span>
             <h3>Field &amp; Fetch Dog Walking</h3>
             <p>Prices, how it works, walk times, a gallery and a booking form.</p>
           </a>
           <a href="examples/cafe/" style="--a:#1f3d2b;--b:#d9a441">
-            <span class="swatch" aria-hidden="true"></span>
+            <span class="swatch" aria-hidden="true"><img src="examples/cafe/mark.svg" width="52" height="52" alt="" /><em>Coffee before the 8:15.</em></span>
             <span class="pkg">Standard · £695</span>
             <h3>Platform Two Café</h3>
             <p>Full menu with prices, opening times that show if you're open now, and how to find you.</p>
           </a>
           <a href="examples/salon/" style="--a:#2a1c2e;--b:#e7a9b9">
-            <span class="swatch" aria-hidden="true"></span>
+            <span class="swatch" aria-hidden="true"><img src="examples/salon/mark.svg" width="52" height="52" alt="" /><em>Unhurried hair.</em></span>
             <span class="pkg">Plus · from £995</span>
             <h3>Willow &amp; Wren Hair</h3>
             <p>Everything in Standard, plus online booking: customers choose a service, stylist and time.</p>

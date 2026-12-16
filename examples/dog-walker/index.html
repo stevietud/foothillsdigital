@@ -7,6 +7,7 @@
 <title>Field &amp; Fetch Dog Walking – example site by Foothills Digital</title>
 <meta name="description" content="Example website for a local dog walker, built by Foothills Digital. Not a real business." />
 <meta name="theme-color" content="#2c5e3a" />
+<link rel="icon" type="image/svg+xml" href="mark.svg" />
 <style>
 @font-face{font-family:"Fredoka";font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Fredoka";font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
@@ -42,7 +43,9 @@ p{margin:0 0 1em;max-width:60ch}
 
 header{padding:1rem 0}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.mark{display:flex;align-items:center;gap:.55rem;font:600 1.45rem/1 var(--head);color:var(--meadow);text-decoration:none}
+.mark{display:flex;align-items:center;gap:.6rem;font:600 1.5rem/1 var(--head);color:var(--meadow);text-decoration:none}
+.lock{display:flex;flex-direction:column}
+.lock small{font:700 .8rem/1.2 var(--body);color:var(--bark);margin-top:.2rem;transform:rotate(-2deg);transform-origin:left}
 nav.top{display:none;gap:1.4rem}
 nav.top a{text-decoration:none;font-weight:700;color:var(--ink)}
 @media (min-width:820px){nav.top{display:flex}}
@@ -118,8 +121,8 @@ footer.site a{color:var(--ball)}
 <header>
   <div class="wrap bar">
     <a class="mark" href="#top" aria-label="Field and Fetch, home">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#d9ec3f"/><path d="M6 11c5 4 5 8 0 12M28 11c-5 4-5 8 0 12" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
-      Field &amp; Fetch
+      <img src="mark.svg" width="46" height="46" alt="" />
+      <span class="lock">Field &amp; Fetch<small>Out in all weathers</small></span>
     </a>
     <nav class="top" aria-label="Sections"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#hours">Hours</a><a href="#book">Book</a></nav>
     <a class="pill" href="tel:+447700900456">07700 900456</a>
@@ -236,7 +239,7 @@ footer.site a{color:var(--ball)}
 </section>
 </main>
 
-<footer class="site"><div class="wrap"><span>Field &amp; Fetch is a made-up business for this example.</span><span>Website by <a href="/">Foothills Digital</a></span></div></footer>
+<footer class="site"><div class="wrap"><span><b style="color:#d9ec3f">Field &amp; Fetch.</b> Out in all weathers. A made-up business for this example.</span><span>Website by <a href="/">Foothills Digital</a></span></div></footer>
 <script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('sent').style.display='block';});
 </script>

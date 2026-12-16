@@ -7,6 +7,7 @@
 <title>Hartwell Plumbing &amp; Heating – example site by Foothills Digital</title>
 <meta name="description" content="Example one-page website for a local plumber, built by Foothills Digital. Not a real business." />
 <meta name="theme-color" content="#0e3b47" />
+<link rel="icon" type="image/svg+xml" href="mark.svg" />
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
@@ -44,7 +45,10 @@ p{margin:0 0 1em;max-width:62ch}
 header{background:var(--pipe);color:var(--white)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
 .mark{display:flex;align-items:center;gap:.6rem;font:800 1.5rem/1 var(--head);color:var(--white);text-decoration:none}
-.mark svg{flex:none}
+.mark img{flex:none;border-radius:10px;box-shadow:0 0 0 2px #15505f}
+.lock{display:flex;flex-direction:column;letter-spacing:.04em;font-size:1.7rem}
+.lock small{font:600 .78rem/1.2 var(--body);letter-spacing:.06em;color:var(--copper-hi);margin-top:.15rem}
+.tagline{display:inline-block;font:600 1.15rem/1 var(--head);color:var(--copper-hi);border:2px solid var(--copper);padding:.35rem .7rem;border-radius:4px;margin-bottom:1rem}
 .bar .call-top{font:600 1.2rem/1 var(--head);color:var(--copper-hi);text-decoration:none;white-space:nowrap}
 
 .hero{background:var(--pipe);color:var(--white);position:relative;overflow:hidden;padding:2.5rem 0 7rem}
@@ -116,8 +120,8 @@ footer.site a{color:#cfe2e6}
 <header>
   <div class="wrap bar">
     <a class="mark" href="#top" aria-label="Hartwell Plumbing and Heating, home">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 6h10a6 6 0 0 1 6 6v16" fill="none" stroke="#e39a5c" stroke-width="5" stroke-linecap="round"/><circle cx="21" cy="29" r="3" fill="#fff"/></svg>
-      Hartwell Plumbing
+      <img src="mark.svg" width="44" height="44" alt="" />
+      <span class="lock">Hartwell<small>Plumbing &amp; Heating</small></span>
     </a>
     <a class="call-top" href="tel:+447700900123">07700 900123</a>
   </div>
@@ -126,6 +130,7 @@ footer.site a{color:#cfe2e6}
 <main id="top">
 <section class="hero">
   <div class="wrap">
+    <span class="tagline">Sorted, same day.</span>
     <h1>Leak, no heat, no hot water? <span>I'm on my way.</span></h1>
     <p>Plumbing and heating for homes in Millbrook and the villages around it. Most callouts covered the same day, with the price agreed before I start.</p>
     <div class="btns">
@@ -210,7 +215,7 @@ footer.site a{color:#cfe2e6}
 </section>
 </main>
 
-<footer class="site"><div class="wrap"><span>Hartwell Plumbing &amp; Heating is a made-up business for this example.</span><span>Website by <a href="/">Foothills Digital</a></span></div></footer>
+<footer class="site"><div class="wrap"><span><b style="color:#e39a5c">Hartwell.</b> Sorted, same day. A made-up business for this example.</span><span>Website by <a href="/">Foothills Digital</a></span></div></footer>
 
 <nav class="dock" aria-label="Quick contact">
   <a class="c" href="tel:+447700900123">Call now</a>

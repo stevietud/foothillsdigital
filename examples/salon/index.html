@@ -7,6 +7,7 @@
 <title>Willow &amp; Wren Hair – example site by Foothills Digital</title>
 <meta name="description" content="Example website with online booking for a hair salon, built by Foothills Digital. Not a real business." />
 <meta name="theme-color" content="#2a1c2e" />
+<link rel="icon" type="image/svg+xml" href="mark.svg" />
 <style>
 @font-face{font-family:"Italiana";font-weight:400;font-display:swap;src:url(fonts/italiana-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2")}
@@ -44,7 +45,9 @@ p{margin:0 0 1em;max-width:60ch}
 
 header{background:var(--plum);color:#fff}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
-.mark{font:400 1.8rem/1 var(--display);color:#fff;text-decoration:none;letter-spacing:.02em}
+.mark{display:flex;align-items:center;gap:.7rem;font:400 1.8rem/1 var(--display);color:#fff;text-decoration:none;letter-spacing:.02em}
+.lock{display:flex;flex-direction:column}
+.lock small{font:600 .74rem/1.2 var(--body);letter-spacing:.08em;color:var(--rose);margin-top:.3rem}
 nav.top{display:none;gap:1.6rem}
 nav.top a{color:#e7dce9;text-decoration:none;font-weight:600;font-size:.95rem}
 @media (min-width:880px){nav.top{display:flex}}
@@ -133,7 +136,7 @@ footer.site a{color:var(--rose)}
 
 <header>
   <div class="wrap bar">
-    <a class="mark" href="#top">Willow &amp; Wren</a>
+    <a class="mark" href="#top"><img src="mark.svg" width="48" height="48" alt="" /><span class="lock">Willow &amp; Wren<small>Unhurried hair, Millbrook</small></span></a>
     <nav class="top" aria-label="Sections"><a href="#services">Services</a><a href="#team">Team</a><a href="#visit">Visit</a></nav>
     <a class="book-top" href="#book">Book online</a>
   </div>
@@ -278,7 +281,7 @@ footer.site a{color:var(--rose)}
 </section>
 </main>
 
-<footer class="site"><div class="wrap"><span>Willow &amp; Wren Hair is a made-up business for this example.</span><span>Website by <a href="/">Foothills Digital</a></span></div></footer>
+<footer class="site"><div class="wrap"><span><b style="color:#e7a9b9">Willow &amp; Wren.</b> Unhurried hair. A made-up business for this example.</span><span>Website by <a href="/">Foothills Digital</a></span></div></footer>
 
 <script>
 (function(){
