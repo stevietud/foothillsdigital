@@ -1,6 +1,6 @@
 # Bright Path Digital
 
-Business website for Bright Path Digital — fixed-price websites for small businesses around Congleton and Grimsby.
+Business website for Bright Path Digital — fixed-price websites for small businesses.
 
 - Live domain: https://brightpathdigital.me.uk
 - Single static page: `index.html`
