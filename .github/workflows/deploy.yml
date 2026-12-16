@@ -36,7 +36,7 @@ jobs:
         run: npx --yes wrangler@3 pages project create brightpathdigital --production-branch=main || echo "Project already exists - carrying on."
       - name: Stage site files
         if: env.CF_TOKEN != ''
-        run: mkdir dist && cp index.html dist/
+        run: mkdir dist && cp index.html *.webp *.png dist/
       - name: Deploy
         if: env.CF_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
