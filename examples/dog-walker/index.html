@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Field &amp; Fetch Dog Walking – example site by Foothills Digital</title>
+<meta name="description" content="Example website for a local dog walker, built by Foothills Digital. Not a real business." />
+<meta name="theme-color" content="#2c5e3a" />
+<style>
+@font-face{font-family:"Fredoka";font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:400;font-display:swap;src:url(fonts/nunito-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:700;font-display:swap;src:url(fonts/nunito-sans-latin-700-normal.woff2) format("woff2")}
+:root{
+  --meadow:#2c5e3a;   /* field green */
+  --meadow-2:#3f7a4d;
+  --moss:#e4ecd9;
+  --ball:#d9ec3f;     /* tennis ball */
+  --bark:#5a3d2b;
+  --paper:#fbfcf7;
+  --ink:#1d2b20;
+  --dim:#56685a;
+  --line:#d3dcc8;
+  --head:"Fredoka","Trebuchet MS",sans-serif;
+  --body:"Nunito Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--meadow)}
+:focus-visible{outline:3px solid var(--bark);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;font-weight:600}
+h2{font-size:clamp(2rem,4.6vw,2.9rem);margin-bottom:.5em;color:var(--meadow)}
+h3{font-size:1.3rem;font-weight:500}
+p{margin:0 0 1em;max-width:60ch}
+
+.demo{background:#1b1b1b;color:#f5f5f5;font-size:.9rem;text-align:center;padding:.55rem 1rem}
+.demo a{color:var(--ball)}
+
+header{padding:1rem 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.mark{display:flex;align-items:center;gap:.55rem;font:600 1.45rem/1 var(--head);color:var(--meadow);text-decoration:none}
+nav.top{display:none;gap:1.4rem}
+nav.top a{text-decoration:none;font-weight:700;color:var(--ink)}
+@media (min-width:820px){nav.top{display:flex}}
+.pill{background:var(--meadow);color:#fff;text-decoration:none;font-weight:700;padding:.6rem 1.1rem;border-radius:999px;white-space:nowrap}
+
+.hero{position:relative;padding:2rem 0 4rem;overflow:hidden}
+.hero-grid{display:grid;gap:2rem;align-items:center}
+@media (min-width:860px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.hero h1{font-size:clamp(2.8rem,8vw,5.2rem);color:var(--meadow)}
+.hero h1 em{font-style:normal;background:var(--ball);padding:0 .15em;border-radius:.2em}
+.hero p{font-size:1.2rem;color:var(--dim);margin:1.2rem 0 1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;font:500 1.15rem/1 var(--head);text-decoration:none;padding:.9rem 1.4rem;border-radius:999px}
+.btn-a{background:var(--meadow);color:#fff}
+.btn-a:hover{background:var(--meadow-2)}
+.btn-b{border:2px solid var(--meadow);color:var(--meadow)}
+.trail{width:100%;height:auto}
+
+.section{padding:4rem 0}
+.moss{background:var(--moss)}
+
+.prices{display:grid;gap:1rem}
+@media (min-width:760px){.prices{grid-template-columns:repeat(2,1fr)}}
+.price{background:#fff;border:2px solid var(--line);border-radius:18px;padding:1.3rem 1.4rem;display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem}
+.price p{grid-column:1;margin:0;color:var(--dim);font-size:.98rem}
+.price .amt{grid-column:2;grid-row:1/3;align-self:center;font:600 1.9rem/1 var(--head);color:var(--bark)}
+.price .amt small{display:block;font:400 .82rem/1.2 var(--body);color:var(--dim);text-align:right}
+.price.hot{border-color:var(--meadow)}
+.small{color:var(--dim);font-size:.95rem;margin-top:1rem}
+
+.steps{display:grid;gap:1.2rem;padding:0;margin:0;list-style:none;counter-reset:s}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;background:#fff;border-radius:18px;padding:1.4rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--ball);font:600 1.2rem/1 var(--head);margin-bottom:.8rem}
+.steps p{margin:.4rem 0 0;color:var(--dim)}
+
+.two{display:grid;gap:2.5rem}
+@media (min-width:820px){.two{grid-template-columns:1fr 1fr}}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+th{font-weight:700;width:40%}
+tr:last-child th,tr:last-child td{border-bottom:0}
+
+.gallery{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.ph{aspect-ratio:1;border-radius:16px;display:grid;place-items:end start;padding:.8rem;color:#fff;font:500 1rem/1.2 var(--head);position:relative;overflow:hidden}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph span{position:relative}
+.flag{display:block;font-size:.85rem;color:var(--dim);margin-top:.8rem}
+
+.reviews{display:grid;gap:1rem}
+@media (min-width:760px){.reviews{grid-template-columns:repeat(3,1fr)}}
+blockquote{margin:0;background:#fff;border-radius:18px;padding:1.3rem}
+blockquote p{margin:0 0 .6rem}
+blockquote footer{font-weight:700;color:var(--dim);font-size:.92rem}
+
+form{display:grid;gap:.9rem;background:#fff;border-radius:18px;padding:1.4rem}
+label{font-weight:700;display:grid;gap:.3rem}
+input,select,textarea{font:inherit;padding:.7rem .8rem;border:2px solid var(--line);border-radius:10px;background:var(--paper)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--meadow)}
+form button{font:500 1.15rem/1 var(--head);background:var(--meadow);color:#fff;border:0;border-radius:999px;padding:.9rem;cursor:pointer}
+.formnote{font-size:.88rem;color:var(--dim);margin:0}
+#sent{display:none;background:var(--moss);padding:1rem;border-radius:12px}
+
+footer.site{background:var(--meadow);color:#d9e6d3;padding:1.6rem 0;font-size:.92rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+footer.site a{color:var(--ball)}
+</style>
+</head>
+<body>
+<div class="demo">Example site by <a href="/">Foothills Digital</a>. Field &amp; Fetch is not a real business, and the details and reviews are made up.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="Field and Fetch, home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#d9ec3f"/><path d="M6 11c5 4 5 8 0 12M28 11c-5 4-5 8 0 12" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+      Field &amp; Fetch
+    </a>
+    <nav class="top" aria-label="Sections"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#hours">Hours</a><a href="#book">Book</a></nav>
+    <a class="pill" href="tel:+447700900456">07700 900456</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Happy, <em>tired</em> dogs while you're at work.</h1>
+      <p>Small-group and solo walks around Millbrook's fields and woods. Same walker every time, a photo update after every walk, and never more than four dogs.</p>
+      <div class="btns"><a class="btn btn-a" href="#book">Book a free meet and greet</a><a class="btn btn-b" href="#prices">See prices</a></div>
+    </div>
+    <svg class="trail" viewBox="0 0 420 360" role="img" aria-label="A winding walking trail with paw prints">
+      <rect x="10" y="10" width="400" height="340" rx="36" fill="#e4ecd9"/>
+      <path d="M50 300 C120 300 110 210 190 200 S300 230 300 150 S230 70 340 60" fill="none" stroke="#2c5e3a" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+      <g fill="#5a3d2b">
+        <g transform="translate(95 286) rotate(-10)"><ellipse cx="0" cy="6" rx="7" ry="6"/><circle cx="-8" cy="-4" r="3"/><circle cx="-2" cy="-8" r="3"/><circle cx="5" cy="-8" r="3"/><circle cx="10" cy="-3" r="3"/></g>
+        <g transform="translate(205 208) rotate(20)"><ellipse cx="0" cy="6" rx="7" ry="6"/><circle cx="-8" cy="-4" r="3"/><circle cx="-2" cy="-8" r="3"/><circle cx="5" cy="-8" r="3"/><circle cx="10" cy="-3" r="3"/></g>
+        <g transform="translate(290 128) rotate(-30)"><ellipse cx="0" cy="6" rx="7" ry="6"/><circle cx="-8" cy="-4" r="3"/><circle cx="-2" cy="-8" r="3"/><circle cx="5" cy="-8" r="3"/><circle cx="10" cy="-3" r="3"/></g>
+      </g>
+      <circle cx="345" cy="58" r="18" fill="#d9ec3f"/><path d="M332 50c8 4 8 12 0 16M358 50c-8 4-8 12 0 16" fill="none" stroke="#fff" stroke-width="2.4"/>
+      <g fill="#3f7a4d"><circle cx="70" cy="80" r="26"/><circle cx="100" cy="60" r="20"/><rect x="80" y="90" width="8" height="34" fill="#5a3d2b"/><circle cx="370" cy="270" r="22"/><rect x="366" y="285" width="7" height="28" fill="#5a3d2b"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="section moss" id="prices">
+  <div class="wrap">
+    <h2>Prices</h2>
+    <div class="prices">
+      <div class="price hot"><h3>Group walk, 1 hour</h3><p>Up to four friendly dogs, off-lead where it's safe.</p><div class="amt">£14<small>per walk</small></div></div>
+      <div class="price"><h3>Solo walk, 1 hour</h3><p>For nervous, reactive or senior dogs.</p><div class="amt">£18<small>per walk</small></div></div>
+      <div class="price"><h3>Puppy visit, 30 minutes</h3><p>Toilet break, play, food and fresh water.</p><div class="amt">£12<small>per visit</small></div></div>
+      <div class="price"><h3>Second dog, same home</h3><p>Added to any walk or visit.</p><div class="amt">+£6<small>per dog</small></div></div>
+    </div>
+    <p class="small">Book five walks a week and the fifth is half price. Fully insured and DBS checked.</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Meet and greet</h3><p>I visit you at home for 20 minutes, free, to meet your dog and talk through routines.</p></li>
+      <li><h3>Trial walk</h3><p>A half-price first walk, so your dog can get to know me and the group.</p></li>
+      <li><h3>Regular walks</h3><p>Same days, same walker. A photo and a short note after every walk.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section moss" id="hours">
+  <div class="wrap two">
+    <div>
+      <h2>Walk times</h2>
+      <table>
+        <tr><th>Monday to Friday</th><td>Walks from 9am to 3pm</td></tr>
+        <tr><th>Saturday</th><td>Morning walks only</td></tr>
+        <tr><th>Sunday</th><td>Closed</td></tr>
+        <tr><th>Bank holidays</th><td>By arrangement</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Where we walk</h2>
+      <p>I collect from homes in Millbrook, Ashby Green and Lower Fenton, and walk at Kingsmoor Woods, the Fenton meadows and the river path.</p>
+      <p>Muddy dogs get a towel-down before they come home.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="wrap">
+    <h2>On the walk</h2>
+    <div class="gallery">
+      <div class="ph" style="background:#3f7a4d"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="70" cy="30" r="14" fill="#d9ec3f"/><path d="M0 75 Q50 55 100 75 V100 H0Z" fill="#2c5e3a"/></svg><span>Morning in the meadow</span></div>
+      <div class="ph" style="background:#5a3d2b"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#3f7a4d"><circle cx="25" cy="40" r="18"/><circle cx="70" cy="35" r="22"/></g><rect x="22" y="55" width="6" height="45" fill="#2a1c13"/><rect x="67" y="55" width="6" height="45" fill="#2a1c13"/></svg><span>Kingsmoor Woods</span></div>
+      <div class="ph" style="background:#2c5e3a"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 60 Q25 50 50 60 T100 60 V100 H0Z" fill="#7fb3c4"/></svg><span>River path paddle</span></div>
+      <div class="ph" style="background:#8a6a3b"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="45" r="16" fill="#d9ec3f"/><path d="M38 38c6 4 6 10 0 14M62 38c-6 4-6 10 0 14" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Fetch champion</span></div>
+    </div>
+    <span class="flag">On a real site, these are your own photos of the dogs (with owners' permission) and your favourite walks.</span>
+  </div>
+</section>
+
+<section class="section moss" id="reviews">
+  <div class="wrap">
+    <h2>What owners say</h2>
+    <div class="reviews">
+      <blockquote><p>Our spaniel comes home happy and tired, and I love the photos in the middle of a work day.</p><footer>Example review, Millbrook</footer></blockquote>
+      <blockquote><p>Brilliant with our nervous rescue. Solo walks have built her confidence so much.</p><footer>Example review, Ashby Green</footer></blockquote>
+      <blockquote><p>Reliable, kind and always on time. Wouldn't use anyone else.</p><footer>Example review, Lower Fenton</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="book">
+  <div class="wrap two">
+    <div>
+      <h2>Book a meet and greet</h2>
+      <p>Tell me a bit about your dog and I'll get back to you the same day. Or just call or text.</p>
+      <p><a href="tel:+447700900456">07700 900456</a><br /><a href="mailto:example@example.com">example@example.com</a></p>
+    </div>
+    <form id="f" novalidate>
+      <label>Your name<input name="n" autocomplete="name" /></label>
+      <label>Phone or email<input name="c" autocomplete="email" /></label>
+      <label>Dog's name and breed<input name="d" /></label>
+      <label>Walk type<select name="t"><option>Group walk</option><option>Solo walk</option><option>Puppy visit</option><option>Not sure yet</option></select></label>
+      <label>Anything I should know?<textarea name="m" rows="3"></textarea></label>
+      <button type="submit">Send</button>
+      <p class="formnote">Demo form: on a real site this sends to the owner's email.</p>
+      <p id="sent" role="status">Thanks. On a real site, your message would now be on its way.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap"><span>Field &amp; Fetch is a made-up business for this example.</span><span>Website by <a href="/">Foothills Digital</a></span></div></footer>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('sent').style.display='block';});
+</script>
+</body>
+</html>

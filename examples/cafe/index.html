@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Platform Two Café – example site by Foothills Digital</title>
+<meta name="description" content="Example website for a local café, built by Foothills Digital. Not a real business." />
+<meta name="theme-color" content="#1f3d2b" />
+<style>
+@font-face{font-family:"DM Serif Display";font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Serif Display";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/dm-serif-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:400;font-display:swap;src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:600;font-display:swap;src:url(fonts/work-sans-latin-600-normal.woff2) format("woff2")}
+:root{
+  --bottle:#1f3d2b;   /* old railway paint green */
+  --bottle-2:#2b5239;
+  --mustard:#d9a441;  /* station signage */
+  --board:#151a16;    /* departure board */
+  --amber:#ffb63b;
+  --page:#ffffff;
+  --stone:#f2f2ee;
+  --ink:#1b211d;
+  --dim:#5b655e;
+  --line:#dcdfd8;
+  --serif:"DM Serif Display",Georgia,serif;
+  --sans:"Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.65 var(--sans)}
+a{color:var(--bottle-2)}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(2.1rem,4.8vw,3rem);margin-bottom:.45em}
+p{margin:0 0 1em;max-width:60ch}
+
+.demo{background:#1b1b1b;color:#f5f5f5;font-size:.9rem;text-align:center;padding:.55rem 1rem}
+.demo a{color:var(--mustard)}
+
+header{background:var(--bottle);color:#fff;border-bottom:6px solid var(--mustard)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+.mark{font:400 1.6rem/1 var(--serif);color:#fff;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.mark i{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--mustard);color:var(--bottle);font:600 1.1rem/1 var(--sans);font-style:normal}
+nav.top{display:none;gap:1.4rem}
+nav.top a{color:#e7efe9;text-decoration:none;font-weight:600}
+@media (min-width:820px){nav.top{display:flex}}
+
+.hero{background:var(--bottle);color:#fff;padding:3rem 0 4rem}
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+@media (min-width:880px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.hero h1{font-size:clamp(3rem,8.5vw,5.6rem)}
+.hero h1 em{color:var(--mustard)}
+.hero p{font-size:1.2rem;color:#cfdcd3;margin:1.2rem 0 1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;font:600 1.02rem/1 var(--sans);text-decoration:none;padding:.95rem 1.35rem;border-radius:4px}
+.btn-a{background:var(--mustard);color:var(--bottle)}
+.btn-a:hover{background:#e9b85a}
+.btn-b{border:2px solid #6f8f78;color:#fff}
+
+/* Departure-board opening times: the signature element */
+.boardwrap{background:var(--board);border-radius:10px;padding:1.2rem 1.2rem 1rem;box-shadow:0 18px 40px rgba(0,0,0,.35);border:3px solid #2a312b}
+.boardhead{display:flex;justify-content:space-between;align-items:baseline;color:#9aa79d;font-size:.8rem;letter-spacing:.08em;margin-bottom:.6rem}
+.boardhead b{color:var(--amber);font-weight:600;letter-spacing:.04em;font-size:.95rem}
+.row{display:grid;grid-template-columns:5.5rem 1fr auto;gap:.6rem;font:600 1rem/1 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color:var(--amber);padding:.5rem 0;border-top:1px dashed #2f372f}
+.row span:last-child{color:#d5ddd6;font-weight:400}
+.row.today{background:rgba(255,182,59,.09);margin:0 -.6rem;padding:.5rem .6rem;border-radius:4px}
+.row.closed span:nth-child(2){color:#7e8a80}
+.boardfoot{color:#9aa79d;font-size:.8rem;margin-top:.6rem}
+
+.section{padding:4.5rem 0}
+.stone{background:var(--stone)}
+.menu{display:grid;gap:2.5rem}
+@media (min-width:820px){.menu{grid-template-columns:repeat(2,1fr)}}
+.menu h3{font-size:1.7rem;color:var(--bottle);border-bottom:2px solid var(--mustard);padding-bottom:.35rem;margin-bottom:.6rem}
+.item{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:.55rem 0;border-bottom:1px dotted var(--line)}
+.item b{font-weight:600}
+.item small{grid-column:1;color:var(--dim);font-size:.93rem}
+.item em{grid-column:2;grid-row:1;font-style:normal;font-weight:600;color:var(--bottle)}
+.tags{font-size:.85rem;color:var(--dim);margin-top:1rem}
+
+.trio{display:grid;gap:1.2rem}
+@media (min-width:760px){.trio{grid-template-columns:repeat(3,1fr)}}
+.tile{border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.tile svg{display:block;width:100%;height:auto}
+.tile div{padding:1rem 1.1rem}
+.tile h3{font-size:1.4rem;margin-bottom:.3rem}
+.tile p{margin:0;color:var(--dim);font-size:.97rem}
+
+.find{display:grid;gap:2rem}
+@media (min-width:820px){.find{grid-template-columns:1fr 1fr;align-items:start}}
+.mapish{border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.mapish svg{display:block;width:100%;height:auto}
+
+blockquote{margin:0;font:400 clamp(1.4rem,3vw,1.9rem)/1.3 var(--serif);font-style:italic;color:var(--bottle);max-width:30ch}
+.quotes{display:grid;gap:2rem}
+@media (min-width:820px){.quotes{grid-template-columns:repeat(2,1fr)}}
+.quotes footer{font:600 .92rem/1.4 var(--sans);font-style:normal;color:var(--dim);margin-top:.6rem}
+.flag{display:block;font-size:.85rem;color:var(--dim);margin-top:1.2rem}
+
+footer.site{background:var(--bottle);color:#b9c9be;padding:1.6rem 0;font-size:.92rem;border-top:6px solid var(--mustard)}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+footer.site a{color:var(--mustard)}
+</style>
+</head>
+<body>
+<div class="demo">Example site by <a href="/">Foothills Digital</a>. Platform Two Café is not a real business, and the details and reviews are made up.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="Platform Two Café, home"><i>2</i>Platform Two Café</a>
+    <nav class="top" aria-label="Sections"><a href="#menu">Menu</a><a href="#times">Opening times</a><a href="#find">Find us</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Good coffee, <em>proper</em> breakfasts, on the old platform.</h1>
+      <p>A small, independent café in Millbrook's restored station building. Bacon rolls from 8, homemade cakes all day, and dogs welcome inside.</p>
+      <div class="btns"><a class="btn btn-a" href="#menu">See the menu</a><a class="btn btn-b" href="tel:+447700900789">Call to book a table</a></div>
+    </div>
+    <div class="boardwrap" id="times" aria-label="Opening times">
+      <div class="boardhead"><span>OPENING TIMES</span><b id="status">Open today</b></div>
+      <div class="row" data-d="1"><span>MON</span><span>08:00 – 16:00</span><span>All day breakfast</span></div>
+      <div class="row" data-d="2"><span>TUE</span><span>08:00 – 16:00</span><span>All day breakfast</span></div>
+      <div class="row" data-d="3"><span>WED</span><span>08:00 – 16:00</span><span>Pie day</span></div>
+      <div class="row" data-d="4"><span>THU</span><span>08:00 – 16:00</span><span>All day breakfast</span></div>
+      <div class="row" data-d="5"><span>FRI</span><span>08:00 – 20:00</span><span>Pizza night from 5</span></div>
+      <div class="row" data-d="6"><span>SAT</span><span>09:00 – 16:00</span><span>Busy: book ahead</span></div>
+      <div class="row closed" data-d="0"><span>SUN</span><span>CLOSED</span><span>See you Monday</span></div>
+      <div class="boardfoot">Last food orders 30 minutes before closing.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="wrap">
+    <h2>Menu</h2>
+    <div class="menu">
+      <div>
+        <h3>Breakfast</h3>
+        <div class="item"><b>Station Full Breakfast</b><em>£10.50</em><small>Bacon, sausage, egg, beans, mushrooms, toast</small></div>
+        <div class="item"><b>Veggie Breakfast</b><em>£9.50</em><small>Halloumi, egg, beans, mushrooms, avocado, toast (V)</small></div>
+        <div class="item"><b>Bacon or sausage roll</b><em>£4.50</em><small>On a soft white or seeded bap</small></div>
+        <div class="item"><b>Smashed avocado on sourdough</b><em>£7.95</em><small>Chilli, lime, poached egg (V)</small></div>
+        <h3 style="margin-top:2rem">Lunch</h3>
+        <div class="item"><b>Soup of the day</b><em>£6.50</em><small>With crusty bread (V, ask for GF)</small></div>
+        <div class="item"><b>Ham and mustard toastie</b><em>£7.25</em><small>Mature cheddar, side salad</small></div>
+        <div class="item"><b>Jacket potato</b><em>£7.50</em><small>Cheese and beans, tuna mayo or chilli</small></div>
+      </div>
+      <div>
+        <h3>Drinks</h3>
+        <div class="item"><b>Flat white or latte</b><em>£3.40</em><small>Oat or soya milk at no extra cost</small></div>
+        <div class="item"><b>Americano</b><em>£2.90</em></div>
+        <div class="item"><b>Pot of tea</b><em>£2.60</em><small>Breakfast, Earl Grey or peppermint</small></div>
+        <div class="item"><b>Hot chocolate</b><em>£3.50</em><small>Cream and marshmallows, 50p</small></div>
+        <h3 style="margin-top:2rem">Cakes</h3>
+        <div class="item"><b>Victoria sponge</b><em>£3.75</em></div>
+        <div class="item"><b>Lemon drizzle</b><em>£3.50</em><small>Gluten-free option most days</small></div>
+        <div class="item"><b>Scone with jam and cream</b><em>£3.95</em></div>
+      </div>
+    </div>
+    <p class="tags">V vegetarian, GF gluten-free. Please tell us about any allergies when you order; our full allergen list is at the counter.</p>
+  </div>
+</section>
+
+<section class="section stone">
+  <div class="wrap">
+    <h2>Why people stop by</h2>
+    <div class="trio">
+      <div class="tile"><svg viewBox="0 0 300 160" aria-hidden="true"><rect width="300" height="160" fill="#2b5239"/><rect x="40" y="70" width="220" height="14" fill="#d9a441"/><rect x="70" y="40" width="40" height="30" rx="4" fill="#f2f2ee"/><rect x="190" y="44" width="34" height="26" rx="4" fill="#f2f2ee"/><path d="M0 120 H300" stroke="#151a16" stroke-width="8"/><path d="M0 140 H300" stroke="#151a16" stroke-width="8"/></svg><div><h3>On the old platform</h3><p>Sit outside under the canopy and watch the heritage trains at weekends.</p></div></div>
+      <div class="tile"><svg viewBox="0 0 300 160" aria-hidden="true"><rect width="300" height="160" fill="#d9a441"/><ellipse cx="150" cy="120" rx="90" ry="14" fill="#b6872e"/><rect x="100" y="60" width="100" height="58" rx="10" fill="#f2f2ee"/><path d="M200 75 q28 0 28 18 t-28 18" fill="none" stroke="#f2f2ee" stroke-width="9"/><path d="M130 40 q8 -12 0 -24 M150 40 q8 -12 0 -24 M170 40 q8 -12 0 -24" stroke="#1f3d2b" stroke-width="4" fill="none"/></svg><div><h3>Baked here daily</h3><p>Cakes, scones and bread made in our kitchen every morning.</p></div></div>
+      <div class="tile"><svg viewBox="0 0 300 160" aria-hidden="true"><rect width="300" height="160" fill="#1f3d2b"/><circle cx="150" cy="92" r="40" fill="#d9a441"/><circle cx="122" cy="62" r="14" fill="#d9a441"/><circle cx="178" cy="62" r="14" fill="#d9a441"/><circle cx="138" cy="88" r="5" fill="#1f3d2b"/><circle cx="162" cy="88" r="5" fill="#1f3d2b"/><ellipse cx="150" cy="104" rx="8" ry="6" fill="#1f3d2b"/></svg><div><h3>Dogs welcome</h3><p>Water bowls by the door and a biscuit jar behind the counter.</p></div></div>
+    </div>
+    <span class="flag">On a real site, these are photos of your café, food and customers.</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap quotes">
+    <div><blockquote>“The best bacon roll in Millbrook, and the coffee's properly good too.”</blockquote><footer>Example review</footer></div>
+    <div><blockquote>“Lovely staff, and our dog gets more fuss than we do.”</blockquote><footer>Example review</footer></div>
+  </div>
+</section>
+
+<section class="section stone" id="find">
+  <div class="wrap find">
+    <div>
+      <h2>Find us</h2>
+      <p><b>Platform Two Café</b><br />Old Station Building, Station Road<br />Millbrook</p>
+      <p>Free parking in the station car park. Step-free access from the car park side, and a baby-changing toilet.</p>
+      <p><a href="tel:+447700900789">07700 900789</a><br /><a href="mailto:example@example.com">example@example.com</a></p>
+    </div>
+    <div class="mapish"><svg viewBox="0 0 400 260" role="img" aria-label="Simple map showing the café next to the station car park">
+      <rect width="400" height="260" fill="#e7ebe3"/>
+      <path d="M0 150 H400" stroke="#fff" stroke-width="22"/><path d="M220 0 V260" stroke="#fff" stroke-width="16"/>
+      <path d="M0 210 H400" stroke="#8b938c" stroke-width="6" stroke-dasharray="14 8"/>
+      <rect x="40" y="60" width="140" height="64" rx="6" fill="#cfd6cb"/><text x="110" y="97" font-family="Work Sans, sans-serif" font-size="14" text-anchor="middle" fill="#5b655e">Car park</text>
+      <rect x="250" y="168" width="110" height="30" rx="4" fill="#1f3d2b"/><text x="305" y="188" font-family="Work Sans, sans-serif" font-size="13" text-anchor="middle" fill="#fff">Platform Two</text>
+      <circle cx="305" cy="160" r="9" fill="#d9a441" stroke="#1f3d2b" stroke-width="3"/>
+      <text x="20" y="143" font-family="Work Sans, sans-serif" font-size="12" fill="#5b655e">Station Road</text>
+    </svg></div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap"><span>Platform Two Café is a made-up business for this example.</span><span>Website by <a href="/">Foothills Digital</a></span></div></footer>
+<script>
+(function(){
+  var now=new Date(),d=now.getDay(),rows=document.querySelectorAll('.row'),s=document.getElementById('status');
+  rows.forEach(function(r){ if(+r.dataset.d===d) r.classList.add('today'); });
+  var open={1:[8,16],2:[8,16],3:[8,16],4:[8,16],5:[8,20],6:[9,16]}[d];
+  var h=now.getHours()+now.getMinutes()/60;
+  s.textContent = !open ? 'Closed today' : (h>=open[0]&&h<open[1] ? 'Open now' : (h<open[0] ? 'Opens at '+String(open[0]).padStart(2,'0')+':00' : 'Closed for today'));
+})();
+</script>
+</body>
+</html>

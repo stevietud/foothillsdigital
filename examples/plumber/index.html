@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Hartwell Plumbing &amp; Heating – example site by Foothills Digital</title>
+<meta name="description" content="Example one-page website for a local plumber, built by Foothills Digital. Not a real business." />
+<meta name="theme-color" content="#0e3b47" />
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+:root{
+  --pipe:#0e3b47;      /* slate-teal: water, steel */
+  --pipe-2:#15505f;
+  --copper:#c46f2c;    /* copper pipe */
+  --copper-hi:#e39a5c;
+  --mist:#eef3f4;
+  --white:#fff;
+  --ink:#10232a;
+  --dim:#4b6670;
+  --line:#cfdde0;
+  --head:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1.0625rem/1.6 var(--body);padding-bottom:76px}
+@media (min-width:760px){body{padding-bottom:0}}
+a{color:var(--pipe-2)}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1;margin:0}
+h2{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;margin-bottom:.4em}
+h3{font-size:1.45rem;font-weight:600}
+p{margin:0 0 1em;max-width:62ch}
+
+.demo{background:#1b1b1b;color:#f5f5f5;font-size:.9rem;text-align:center;padding:.55rem 1rem}
+.demo a{color:var(--copper-hi)}
+
+header{background:var(--pipe);color:var(--white)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+.mark{display:flex;align-items:center;gap:.6rem;font:800 1.5rem/1 var(--head);color:var(--white);text-decoration:none}
+.mark svg{flex:none}
+.bar .call-top{font:600 1.2rem/1 var(--head);color:var(--copper-hi);text-decoration:none;white-space:nowrap}
+
+.hero{background:var(--pipe);color:var(--white);position:relative;overflow:hidden;padding:2.5rem 0 7rem}
+.hero h1{font-size:clamp(3rem,10vw,6.2rem);font-weight:800;max-width:11ch;letter-spacing:-.01em}
+.hero h1 span{color:var(--copper-hi)}
+.hero p{font-size:1.25rem;color:#cfe2e6;max-width:44ch;margin:1.2rem 0 1.8rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 1.35rem/1 var(--head);text-decoration:none;padding:.85rem 1.4rem;border-radius:6px}
+.btn-call{background:var(--copper);color:var(--white)}
+.btn-call:hover{background:var(--copper-hi);color:var(--ink)}
+.btn-line{border:2px solid #6c98a2;color:var(--white)}
+.btn-line:hover{border-color:var(--white)}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:2rem;color:#a9c6cc;font-size:.98rem}
+.facts b{color:var(--white);font-weight:600}
+.pipe{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px}
+
+.section{padding:4.5rem 0}
+.white{background:var(--white)}
+.services{display:grid;gap:0;border-top:3px solid var(--pipe)}
+.svc{display:grid;grid-template-columns:1fr auto;gap:.2rem 1.5rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.svc p{grid-column:1;margin:0;color:var(--dim)}
+.svc .price{grid-column:2;grid-row:1/3;align-self:center;font:600 1.4rem/1 var(--head);color:var(--pipe);text-align:right;white-space:nowrap}
+.svc .price small{display:block;font:400 .85rem/1.3 var(--body);color:var(--dim)}
+.note{margin-top:1.2rem;color:var(--dim);font-size:.95rem}
+
+.two{display:grid;gap:2.5rem}
+@media (min-width:820px){.two{grid-template-columns:1.1fr .9fr;align-items:start}}
+.towns{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1rem 0 0;list-style:none}
+.towns li{background:var(--white);border:1px solid var(--line);padding:.35rem .8rem;border-radius:4px;font-weight:600}
+.creds{background:var(--pipe);color:var(--white);padding:1.6rem;border-radius:8px}
+.creds h3{color:var(--copper-hi);margin-bottom:.6rem}
+.creds ul{margin:0;padding-left:1.1rem}
+.creds li{margin:.35rem 0}
+
+.reviews{display:grid;gap:1.2rem}
+@media (min-width:760px){.reviews{grid-template-columns:repeat(3,1fr)}}
+blockquote{margin:0;background:var(--mist);padding:1.4rem;border-left:4px solid var(--copper);border-radius:0 6px 6px 0}
+blockquote p{margin:0 0 .8rem}
+blockquote footer{font-weight:600;color:var(--dim);font-size:.95rem}
+.stars{color:var(--copper);letter-spacing:.1em;font-size:1.05rem;margin-bottom:.4rem}
+.flag{display:inline-block;font-size:.85rem;color:var(--dim);margin-top:1rem}
+
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font:600 1.3rem/1.2 var(--head)}
+details p{margin:.7rem 0 0;color:var(--dim)}
+
+.contact{background:var(--pipe);color:var(--white);padding:4.5rem 0}
+.contact h2{color:var(--white)}
+.contact p{color:#cfe2e6}
+.ways{display:grid;gap:1rem;margin-top:1.5rem}
+@media (min-width:760px){.ways{grid-template-columns:repeat(3,1fr)}}
+.way{border:1px solid #2d6676;border-radius:8px;padding:1.2rem;color:var(--white);text-decoration:none}
+.way:hover{border-color:var(--copper-hi)}
+.way b{display:block;font:600 1.5rem/1.1 var(--head);color:var(--copper-hi);margin-bottom:.2rem}
+footer.site{background:#0a2a33;color:#8fb0b8;font-size:.9rem;padding:1.5rem 0}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+footer.site a{color:#cfe2e6}
+
+.dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.5rem;padding:.6rem;background:rgba(14,59,71,.97);z-index:5}
+.dock a{flex:1;text-align:center;font:600 1.25rem/1 var(--head);padding:.9rem .5rem;border-radius:6px;text-decoration:none}
+.dock .c{background:var(--copper);color:#fff}
+.dock .w{border:2px solid #6c98a2;color:#fff}
+@media (min-width:760px){.dock{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Example site by <a href="/">Foothills Digital</a>. Hartwell Plumbing is not a real business, and the details and reviews are made up.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="Hartwell Plumbing and Heating, home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 6h10a6 6 0 0 1 6 6v16" fill="none" stroke="#e39a5c" stroke-width="5" stroke-linecap="round"/><circle cx="21" cy="29" r="3" fill="#fff"/></svg>
+      Hartwell Plumbing
+    </a>
+    <a class="call-top" href="tel:+447700900123">07700 900123</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Leak, no heat, no hot water? <span>I'm on my way.</span></h1>
+    <p>Plumbing and heating for homes in Millbrook and the villages around it. Most callouts covered the same day, with the price agreed before I start.</p>
+    <div class="btns">
+      <a class="btn btn-call" href="tel:+447700900123">Call 07700 900123</a>
+      <a class="btn btn-line" href="https://wa.me/447700900123">WhatsApp a photo</a>
+    </div>
+    <div class="facts"><span><b>Gas Safe</b> registered</span><span><b>15 years</b> local</span><span><b>12-month</b> guarantee on work</span></div>
+  </div>
+  <svg class="pipe" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-10 70 H420 q20 0 20 -20 V40 q0 -20 20 -20 H780 q20 0 20 20 v20 q0 20 20 20 H1210" fill="none" stroke="#c46f2c" stroke-width="12"/>
+    <path d="M-10 70 H420 q20 0 20 -20 V40 q0 -20 20 -20 H780 q20 0 20 20 v20 q0 20 20 20 H1210" fill="none" stroke="#e39a5c" stroke-width="3" transform="translate(0,-3)" opacity=".6"/>
+    <g fill="#9c5520"><rect x="300" y="60" width="18" height="20" rx="3"/><rect x="600" y="10" width="18" height="20" rx="3"/><rect x="960" y="70" width="18" height="20" rx="3"/></g>
+  </svg>
+</section>
+
+<section class="section white" id="services">
+  <div class="wrap">
+    <h2>What I do, and what it costs</h2>
+    <div class="services">
+      <div class="svc"><h3>Emergency callout</h3><p>Burst pipes, leaks and no water. Includes the first hour.</p><div class="price">£85<small>then £45/hr</small></div></div>
+      <div class="svc"><h3>Boiler service</h3><p>Gas and combi boilers, with a written safety record.</p><div class="price">£75</div></div>
+      <div class="svc"><h3>Boiler repair</h3><p>Diagnosis and repair on most makes. Parts quoted before fitting.</p><div class="price">from £90</div></div>
+      <div class="svc"><h3>Landlord gas safety certificate</h3><p>CP12 for one boiler and up to three appliances.</p><div class="price">£65</div></div>
+      <div class="svc"><h3>Taps, toilets and showers</h3><p>Dripping taps, running toilets, new shower valves.</p><div class="price">from £60</div></div>
+      <div class="svc"><h3>Radiators</h3><p>Bleeding, balancing, moving and replacing.</p><div class="price">from £70</div></div>
+    </div>
+    <p class="note">Prices include parking and travel within the area below. Not VAT registered, so there's no VAT to add.</p>
+  </div>
+</section>
+
+<section class="section" id="area">
+  <div class="wrap two">
+    <div>
+      <h2>Where I work</h2>
+      <p>Based in Millbrook, covering about 10 miles around it. Further out for boiler installs. Just ask.</p>
+      <ul class="towns"><li>Millbrook</li><li>Ashby Green</li><li>Lower Fenton</li><li>Kingsmoor</li><li>Fairhurst</li><li>Bramley Cross</li></ul>
+    </div>
+    <div class="creds">
+      <h3>Why people call me back</h3>
+      <ul>
+        <li>Gas Safe registered (no. 000000, example)</li>
+        <li>Price agreed before any work starts</li>
+        <li>Dust sheets down, shoes off, tidy finish</li>
+        <li>12-month guarantee on labour</li>
+        <li>Card, bank transfer or cash</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section white" id="reviews">
+  <div class="wrap">
+    <h2>What customers say</h2>
+    <div class="reviews">
+      <blockquote><div class="stars" aria-label="5 out of 5">★★★★★</div><p>Came out on a Sunday night when our kitchen pipe burst. Calm, quick and fair on price.</p><footer>Example review, Ashby Green</footer></blockquote>
+      <blockquote><div class="stars" aria-label="5 out of 5">★★★★★</div><p>Serviced the boiler and spotted a worn seal the last company missed. Left everything spotless.</p><footer>Example review, Millbrook</footer></blockquote>
+      <blockquote><div class="stars" aria-label="5 out of 5">★★★★★</div><p>Sorts all the gas certificates for my rentals. Always on time and sends the paperwork the same day.</p><footer>Example review, Kingsmoor</footer></blockquote>
+    </div>
+    <span class="flag">On a real site, these come from your Google reviews with the customer's permission.</span>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <details><summary>How fast can you get here?</summary><p>For leaks and no heating, usually the same day. Routine jobs are normally booked within the week.</p></details>
+    <details><summary>Do you charge to come and quote?</summary><p>No. Quotes for planned work like radiators and bathrooms are free.</p></details>
+    <details><summary>What should I do while I wait for a leak?</summary><p>Turn off the water at the stopcock, usually under the kitchen sink, and switch off any electrics near the water.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>Phone for anything urgent. For quotes, a WhatsApp with a photo is the quickest way.</p>
+    <div class="ways">
+      <a class="way" href="tel:+447700900123"><b>07700 900123</b>Calls 7am to 8pm, emergencies any time</a>
+      <a class="way" href="https://wa.me/447700900123"><b>WhatsApp</b>Send a photo of the problem</a>
+      <a class="way" href="mailto:example@example.com"><b>Email</b>For quotes and landlord certificates</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap"><span>Hartwell Plumbing &amp; Heating is a made-up business for this example.</span><span>Website by <a href="/">Foothills Digital</a></span></div></footer>
+
+<nav class="dock" aria-label="Quick contact">
+  <a class="c" href="tel:+447700900123">Call now</a>
+  <a class="w" href="https://wa.me/447700900123">WhatsApp</a>
+</nav>
+</body>
+</html>

@@ -36,7 +36,7 @@ jobs:
         run: npx --yes wrangler@3 pages project create foothillsdigital --production-branch=main || echo "Project already exists - carrying on."
       - name: Stage site files
         if: env.CF_TOKEN != ''
-        run: mkdir dist && cp *.html *.css *.webp *.png dist/ && cp -r fonts dist/
+        run: mkdir dist && cp *.html *.css *.webp *.png dist/ && cp -r fonts dist/ && if [ -d examples ]; then cp -r examples dist/; fi
       - name: Deploy
         if: env.CF_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
