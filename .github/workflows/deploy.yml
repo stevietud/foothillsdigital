@@ -2,11 +2,11 @@ name: Deploy to Cloudflare Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 concurrency:
-  group: cloudflare-pages
+  group: cloudflare-pages-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -43,4 +43,4 @@ jobs:
         with:
           apiToken: ${{ env.CFT }}
           accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=brightpathdigital --branch=main --commit-dirty=true
+          command: pages deploy dist --project-name=brightpathdigital --branch=${{ github.ref_name }} --commit-dirty=true
