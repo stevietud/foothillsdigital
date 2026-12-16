@@ -1,0 +1,20 @@
+:root { --sea:#0c1033; --gold:#f2c46b; --ink:#151933; --dim:#545a78; --line:#d7d9e6; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f4f5f9; color:var(--ink); font:400 1.0625rem/1.65 "Atkinson Hyperlegible", system-ui, sans-serif; }
+header { background:var(--sea); }
+header a { display:flex; align-items:center; gap:.6rem; color:#fff; text-decoration:none; font:800 1.2rem/1 "Bricolage Grotesque", system-ui, sans-serif; padding:1rem 0; }
+header img { width:46px; height:46px; border-radius:50%; }
+.wrap { width:min(760px, 100% - 2.5rem); margin-inline:auto; }
+main { padding:3rem 0 4rem; }
+h1, h2 { font-family:"Bricolage Grotesque", system-ui, sans-serif; line-height:1.15; }
+h1 { font-size:clamp(2rem, 5vw, 2.8rem); margin:0 0 .4rem; }
+h2 { font-size:1.35rem; margin:2.2rem 0 .5rem; }
+p, li { max-width:68ch; }
+.meta { color:var(--dim); margin-bottom:2rem; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; background:#fff; }
+th, td { text-align:left; vertical-align:top; padding:.6rem .8rem; border:1px solid var(--line); font-size:.98rem; }
+th { background:#ecedf7; }
+a { color:#1c2260; text-underline-offset:3px; }
+:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+footer { background:#080b26; color:#a7acd2; font-size:.92rem; padding:1.4rem 0; }
+footer a { color:#dfe2f3; }
