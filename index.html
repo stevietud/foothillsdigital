@@ -96,17 +96,17 @@
     }
     .screen { background: var(--white); color: var(--ink); border-radius: 28px 28px 0 0; overflow: hidden; height: 470px; position: relative; }
     .notch { width: 90px; height: 22px; background: #070a24; border-radius: 0 0 14px 14px; margin: 0 auto; }
-    .demo { position: absolute; inset: 22px 0 0; padding: 18px 18px 0; opacity: 0; transition: opacity .5s ease; }
-    .demo.on { opacity: 1; }
+    .demo { position: absolute; inset: 22px 0 0; padding: 18px 18px 0; opacity: 0; transition: opacity .2s ease; }
+    .demo.on { opacity: 1; transition-delay: .2s; }
     @media (prefers-reduced-motion: reduce) { .demo { transition: none; } }
-    .demo .tag { display: inline-block; font-size: .72rem; font-weight: 700; background: #ecedf7; color: var(--sea-2); border-radius: 6px; padding: .2em .55em; margin-bottom: .7rem; }
+    .demo .tag { display: inline-block; font-size: .875rem; font-weight: 700; background: #ecedf7; color: var(--sea-2); border-radius: 6px; padding: .2em .55em; margin-bottom: .7rem; }
     .demo .pic { height: 78px; border-radius: 14px; margin-bottom: .9rem; display: grid; place-items: center; font-size: 2.6rem; }
     .demo h4 { font: 800 1.35rem/1.1 var(--display); margin: 0 0 .25rem; }
     .demo .sub { font-size: .9rem; color: var(--dim); margin: 0 0 .8rem; }
     .demo .stars { color: #c48a00; font-size: .9rem; margin-bottom: .8rem; }
     .demo .row { display: flex; justify-content: space-between; font-size: .88rem; border-top: 1px solid #e6ecea; padding: .45rem 0; }
     .demo .call { display: block; text-align: center; background: var(--sea); color: var(--white); border-radius: 12px; padding: .75rem; font-weight: 700; margin-top: .8rem; font-size: .95rem; }
-    .demo-caption { text-align: center; color: #a7acd2; font-size: .85rem; margin: .6rem 0 0; }
+    .demo-caption { text-align: center; color: #a7acd2; font-size: .9rem; margin: .6rem 0 0; }
     @media (max-width: 860px) {
       .hero-grid { grid-template-columns: 1fr; gap: 0; }
       .phone { width: 280px; }
@@ -119,19 +119,18 @@
     .section-head p { margin-top: 1rem; }
 
     /* Prices */
+    #prices-title { max-width: 24ch; text-wrap: balance; }
     .prices { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--sea); border-radius: 18px; overflow: hidden; background: var(--white); }
-    .plan { padding: 1.8rem 1.6rem 2rem; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+    .plan { padding: 1.8rem 1.6rem 2rem; border-right: 1px solid var(--line); display: grid; grid-template-rows: subgrid; grid-row: span 4; align-content: start; }
     .plan:last-child { border-right: 0; }
-    .plan.pick { background: #fbf6e8; }
     .plan .for { color: var(--dim); font-size: .98rem; margin: .4rem 0 1.2rem; }
     .plan .price { font: 800 2.6rem/1 var(--display); color: var(--sea); margin-bottom: 1.2rem; }
     .plan .price small { font: 400 1rem var(--body); color: var(--dim); }
     .plan ul { margin: 0; padding-left: 1.1rem; }
     .plan li { margin-bottom: .45rem; }
-    .pick-flag { align-self: flex-start; background: var(--path); color: var(--sea); font-weight: 700; font-size: .85rem; border-radius: 6px; padding: .2em .6em; margin-bottom: .8rem; }
     @media (max-width: 860px) {
       .prices { grid-template-columns: 1fr; }
-      .plan { border-right: 0; border-bottom: 1px solid var(--line); }
+      .plan { display: block; border-right: 0; border-bottom: 1px solid var(--line); }
       .plan:last-child { border-bottom: 0; }
     }
     .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.2rem; }
@@ -173,7 +172,7 @@
     .examples .swatch { display: flex; align-items: center; gap: .8rem; height: 88px; margin: 0 -1.5rem .6rem; padding: 0 1.2rem; background: var(--a); border-bottom: 5px solid var(--b); }
     .examples .swatch img { flex: none; border-radius: 12px; }
     .examples .swatch em { font-style: normal; font-weight: 700; color: var(--b); font-size: .98rem; line-height: 1.2; }
-    .examples .pkg { font-size: .85rem; font-weight: 700; color: var(--sea-2); }
+    .examples .pkg { font-size: .95rem; font-weight: 700; color: var(--sea-2); }
     .examples p { color: var(--dim); font-size: .98rem; margin: 0; }
     .work-sub { margin: 0 0 1rem; font-size: 1.3rem; }
     @media (min-width: 1000px) { .examples { grid-template-columns: repeat(4, 1fr); } }
@@ -208,6 +207,49 @@
     footer { background: #080b26; color: #a7acd2; font-size: .92rem; padding: 1.6rem 0; }
     footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
     footer a { color: #dfe2f3; }
+
+    .trap { position: absolute; left: -9999px; }
+    .ask .small { margin: 0; font-size: 1rem; }
+    .ask .small a { color: #fff; }
+
+    /* Before and after */
+    .compare { background: #fbf6e8; border-top: 1px solid var(--line); }
+    .compare-grid { display: grid; grid-template-columns: 1fr 300px; gap: 2rem 5rem; align-items: center; }
+    .compare .switch { display: inline-flex; border: 2px solid var(--sea); border-radius: 999px; overflow: hidden; margin: 1.6rem 0; }
+    .compare .switch button { font: 700 1.05rem/1 var(--body); color: var(--sea); background: transparent; border: 0; min-height: 48px; padding: 0 1.6rem; cursor: pointer; }
+    .compare .switch button[aria-pressed=true] { background: var(--sea); color: var(--white); }
+    .compare .switch button:focus-visible { outline: 3px solid var(--sea-2); outline-offset: -7px; border-radius: 999px; }
+    .compare .switch button[aria-pressed=true]:focus-visible { outline-color: var(--path); }
+    .compare dl { margin: 0; min-height: 15.5rem; }
+    .compare dt { font: 700 1.2rem/1.3 var(--display); }
+    .compare dd { margin: .2rem 0 1.1rem; color: var(--dim); max-width: 52ch; }
+    .compare [hidden] { display: none; }
+    .handset { width: 300px; height: 500px; border: 10px solid #070a24; border-radius: 36px; overflow: hidden; background: #fff; margin-inline: auto; }
+    .old { height: 100%; background: #f3f1ea; color: #444; padding: 8px; font: 5px/1.5 Georgia, serif; }
+    .old p { margin: 0 0 6px; max-width: none; }
+    .old .t, .old .m { display: flex; justify-content: space-between; border-bottom: 1px solid #999; padding-bottom: 4px; }
+    .old .t b { font-size: 10px; color: #7a1f1f; }
+    .old .m { background: #7a1f1f; color: #fff; border: 0; padding: 2px 4px; margin: 4px 0; }
+    .old .c { display: grid; grid-template-columns: 1fr 64px; gap: 8px; }
+    .old .b { display: grid; place-items: center; height: 46px; background: #ddd; border: 1px solid #aaa; margin-bottom: 6px; }
+    .new { height: 100%; background: #fff; color: #21403b; font-size: 15px; line-height: 1.4; }
+    .new .top { background: #0f4a43; color: #fff; padding: 20px 16px 22px; }
+    .new p { margin: 0 0 12px; color: inherit; }
+    .new .big { font: 800 27px/1.1 var(--display); }
+    .new .ring { background: #ffd9a0; color: #0f4a43; border-radius: 6px; font-size: 18px; font-weight: 700; text-align: center; padding: 11px; margin: 0; }
+    .new .job { padding: 12px 0; margin: 0 16px; border-bottom: 1px solid #cfdcd9; font-weight: 700; }
+    @media (max-width: 860px) { .compare-grid { grid-template-columns: 1fr; } }
+
+    /* The short form */
+    .ask { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; margin: 1.6rem 0 0; max-width: 620px; }
+    .ask label { display: block; font-weight: 700; margin-bottom: .3rem; }
+    .ask small { font-size: 1rem; font-weight: 400; color: #d4d7ee; }
+    .ask input { width: 100%; min-height: 50px; font: inherit; color: var(--ink); background: #fff; border: 2px solid #fff; border-radius: 10px; padding: .5rem .8rem; }
+    .ask .wide, .ask .end { grid-column: 1 / -1; }
+    .ask .end { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+    .ask button { cursor: pointer; }
+    .ask p { margin: 0; }
+    @media (max-width: 560px) { .ask { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -244,7 +286,7 @@
             <a class="btn btn-path" href="#contact">Ask for a free sample page</a>
             <a class="btn btn-ghost" href="#prices">See prices</a>
           </div>
-          <p class="hero-note">One page from £395. No monthly fee unless you want me to look after it.</p>
+          <p class="hero-note">One page from £395. No monthly fee unless you want me to look after it.<br />Working with businesses from Cheshire to South Lincolnshire.</p>
         </div>
         <div class="phone-col">
           <div>
@@ -308,7 +350,7 @@
         <div class="prices">
           <div class="plan">
             <h3>Starter</h3>
-            <p class="for">For trades, mobile and one-person businesses</p>
+            <p class="for">Typically for trades, mobile and one-person businesses</p>
             <div class="price">£395</div>
             <ul>
               <li>One page</li>
@@ -317,10 +359,9 @@
               <li>Tap-to-call button</li>
             </ul>
           </div>
-          <div class="plan pick">
-            <span class="pick-flag">Most businesses choose this</span>
+          <div class="plan">
             <h3>Standard</h3>
-            <p class="for">For salons, cafés and kennels</p>
+            <p class="for">Typically for salons, cafés and kennels</p>
             <div class="price">£695</div>
             <ul>
               <li>Up to five pages</li>
@@ -331,7 +372,7 @@
           </div>
           <div class="plan">
             <h3>Plus</h3>
-            <p class="for">For businesses taking bookings or orders</p>
+            <p class="for">Typically for businesses taking bookings or orders</p>
             <div class="price"><small>from</small> £995</div>
             <ul>
               <li>Everything in Standard</li>
@@ -341,8 +382,36 @@
         </div>
         <div class="extras">
           <p><strong>Upkeep, £35 a month, optional</strong>Hosting, security, backups and up to 30 minutes of changes each month. Stop with 30 days' notice and keep a copy of your site.</p>
-          <p><strong>£100 off for my first three customers</strong>In return for an honest review and permission to show your site as an example.</p>
+          <p><strong>£100 off for my first three customers</strong>In return for permission to show your site as an example.</p>
           <p><strong>Your domain name</strong>Usually £10 to £15 a year, registered in your own name. Booking and ordering services may charge their own fees.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare" aria-labelledby="compare-title">
+      <div class="wrap compare-grid">
+        <div>
+          <h2 id="compare-title">Already got a website? Open it on your phone.</h2>
+          <div class="switch" role="group" aria-label="Which version to show">
+            <button type="button" data-show="before" aria-pressed="true">Before</button><button type="button" data-show="after" aria-pressed="false">After</button>
+          </div>
+          <div aria-live="polite">
+            <dl data-view="before">
+              <dt>The phone number is tiny</dt><dd>It's plain text in the corner, so nobody can tap it to ring.</dd>
+              <dt>It doesn't say where they work</dt><dd>A visitor can't tell if they're in the right area, so they try the next one.</dd>
+              <dt>You have to pinch to read it</dt><dd>The page was made for a computer and shrinks to fit a phone.</dd>
+            </dl>
+            <dl data-view="after" hidden>
+              <dt>One tap to ring</dt><dd>The number is a button, and it's there as soon as the page opens.</dd>
+              <dt>The area comes first</dt><dd>Visitors know straight away that they've found someone local.</dd>
+              <dt>It reads like a phone page</dt><dd>Big, clear words, with the jobs people ask for most at the top.</dd>
+            </dl>
+          </div>
+          <p>A made-up plumber, to show the difference.</p>
+        </div>
+        <div class="handset" aria-hidden="true">
+          <div class="old" data-view="before"><div class="t"><b>YOUR LOCAL PLUMBER</b><span>Tel: 01632 960123</span></div><div class="m"><span>Home</span><span>About Us</span><span>Services</span><span>Gallery</span><span>Links</span><span>Contact</span></div><div class="c"><div><p><b>Welcome to our website!</b></p><p>We are a professional and reliable company offering a wide range of plumbing services to a wide range of customers. We pride ourselves on our professional service and our reliability at all times. Please browse our website for more information about the services which we offer.</p><p>We are a professional and reliable company offering a wide range of plumbing services to a wide range of customers. We pride ourselves on our professional service and our reliability at all times. Please browse our website for more information about the services which we offer.</p><p>We are a professional and reliable company offering a wide range of plumbing services to a wide range of customers. We pride ourselves on our professional service and our reliability at all times. Please browse our website for more information about the services which we offer.</p><p>We are a professional and reliable company offering a wide range of plumbing services to a wide range of customers. We pride ourselves on our professional service and our reliability at all times. Please browse our website for more information about the services which we offer.</p><p>We are a professional and reliable company offering a wide range of plumbing services to a wide range of customers. We pride ourselves on our professional service and our reliability at all times. Please browse our website for more information about the services which we offer.</p><p>We are a professional and reliable company offering a wide range of plumbing services to a wide range of customers. We pride ourselves on our professional service and our reliability at all times. Please browse our website for more information about the services which we offer.</p><p>We are a professional and reliable company offering a wide range of plumbing services to a wide range of customers. We pride ourselves on our professional service and our reliability at all times. Please browse our website for more information about the services which we offer.</p><p>We are a professional and reliable company offering a wide range of plumbing services to a wide range of customers. We pride ourselves on our professional service and our reliability at all times. Please browse our website for more information about the services which we offer.</p><p>We are a professional and reliable company offering a wide range of plumbing services to a wide range of customers. We pride ourselves on our professional service and our reliability at all times. Please browse our website for more information about the services which we offer.</p><p>We are a professional and reliable company offering a wide range of plumbing services to a wide range of customers. We pride ourselves on our professional service and our reliability at all times. Please browse our website for more information about the services which we offer.</p></div><div><div class="b">photo</div><p>Latest news: our new website is now live!</p><div class="b">photo</div></div></div></div>
+          <div class="new" data-view="after" hidden><div class="top"><p>Your Local Plumber</p><p class="big">Leak, boiler or blocked drain? Ring us.</p><p>Covering your town and the villages around it.</p><p class="ring">Call 01632 960123</p></div><div class="job">Leaks and burst pipes</div><div class="job">Boiler repairs</div><div class="job">Blocked drains</div><div class="job">Bathrooms</div></div>
         </div>
       </div>
     </section>
@@ -350,7 +419,7 @@
     <section id="how" class="steps-sec" aria-labelledby="how-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="how-title">From first chat to live site in about two weeks.</h2>
+          <h2 id="how-title">From first chat to live site in up to 28 days.</h2>
         </div>
         <ol class="steps">
           <li>
@@ -363,7 +432,7 @@
           </li>
           <li>
             <h3>First draft in 10 working days</h3>
-            <p>Two rounds of changes are included. Anything more is £30 an hour, agreed first.</p>
+            <p>Two rounds of changes are included. Anything more gets its own fixed price, agreed first.</p>
           </li>
           <li>
             <h3>Your site goes live</h3>
@@ -460,7 +529,7 @@
           </details>
           <details>
             <summary>What if I want changes later?</summary>
-            <p>With upkeep, up to 30 minutes of changes a month are included. Otherwise it's £30 an hour, agreed before I start.</p>
+            <p>With upkeep, up to 30 minutes of changes a month are included. Otherwise each change gets its own fixed price, agreed before I start.</p>
           </details>
         </div>
       </div>
@@ -471,7 +540,16 @@
         <div>
           <h2 id="contact-title">Want to see what yours could look like?</h2>
           <p class="lede">Tell me your business name and town, and I'll put together a free sample home page. If it's not for you, no problem at all.</p>
-          <a class="btn btn-path" href="mailto:hello@foothillsdigital.uk?subject=Free%20sample%20home%20page&amp;body=Business%20name%3A%0ATown%3A%0ABest%20way%20to%20reach%20you%3A">Email for a free sample</a>
+          <form class="ask" id="ask" method="post" action="/api/ask">
+            <div><label for="f-name">Business name</label><input id="f-name" name="business" required maxlength="120" autocomplete="organization" /></div>
+            <div><label for="f-town">Town</label><input id="f-town" name="town" required maxlength="80" autocomplete="address-level2" /></div>
+            <div class="wide"><label for="f-reach">Your email address or phone number</label><input id="f-reach" name="reach" required maxlength="160" /></div>
+            <div class="wide"><label for="f-site">Your website now <small>(leave empty if you don't have one)</small></label><input id="f-site" name="site" maxlength="200" inputmode="url" autocomplete="url" /></div>
+            <div class="trap" aria-hidden="true"><label for="f-blank">Leave this empty</label><input id="f-blank" name="leave_empty" tabindex="-1" autocomplete="off" /></div>
+            <p class="wide small">I'll only use this to reply and prepare your sample page. See the <a href="privacy.html">privacy notice</a>.</p>
+            <div class="end"><button class="btn btn-path" type="submit">Ask for a free sample page</button><a class="btn btn-ghost" href="mailto:hello@foothillsdigital.uk?subject=Free%20sample%20home%20page&amp;body=Business%20name%3A%0ATown%3A%0ABest%20way%20to%20reach%20you%3A">Email me instead</a></div>
+            <p class="wide" id="sent" role="status"></p>
+          </form>
         </div>
         <div class="contact-card">
           <dl>
@@ -496,6 +574,28 @@
 
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
+    document.querySelectorAll('[data-show]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('[data-show]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+        document.querySelectorAll('[data-view]').forEach(function (v) { v.hidden = v.dataset.view !== b.dataset.show; });
+      });
+    });
+    document.getElementById('ask').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var form = this, button = form.querySelector('button'), sent = document.getElementById('sent');
+      if (button.disabled) return;
+      var failed = "That didn't send. Please email hello@foothillsdigital.uk instead.";
+      button.disabled = true;
+      sent.textContent = 'Sending\u2026';
+      fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          sent.textContent = typeof d.message === 'string' ? d.message : failed;
+          if (d.ok === true) form.reset();
+        })
+        .catch(function () { sent.textContent = failed; })
+        .then(function () { button.disabled = false; });
+    });
     (function () {
       var demos = document.querySelectorAll('.demo');
       if (demos.length < 2) return;
